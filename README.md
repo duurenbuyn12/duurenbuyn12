@@ -1,4 +1,7 @@
-<img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/orbit-banner.svg?v=cf45fb4" width="100%" alt="Duuren Buyn in front of a rotating blue black hole">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/orbit-banner.svg">
+  <img src="./assets/accretion-loop.webp" width="100%" alt="Duuren Buyn framed by a rotating accretion disk">
+</picture>
 
 I'm AI major student. Trying to create some awesome things.
 
