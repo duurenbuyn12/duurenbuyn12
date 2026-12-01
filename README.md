@@ -18,3 +18,5 @@ I'm AI major student. Trying to create some awesome things.
 ## Contribution Constellation
 
 ![Past year of GitHub contributions shown as stars](./assets/contribution-constellation.svg)
+
+![Streak comet and latest project satellite](./assets/project-orbits.svg)
