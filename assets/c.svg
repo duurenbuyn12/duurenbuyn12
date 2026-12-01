@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="88" viewBox="0 0 380 88" role="img" aria-labelledby="title desc">
+<title id="title">C · 56%</title><desc id="desc">Self-assessed C skill. A blue comet fills 56% of the track.</desc>
+<defs>
+<linearGradient id="panel" x2="1" y2="0"><stop stop-color="#101927"/><stop offset="1" stop-color="#0d131e"/></linearGradient>
+<linearGradient id="fill"><stop stop-color="#4068c5"/><stop offset=".68" stop-color="#6ba5ff"/><stop offset="1" stop-color="#a5eaff"/></linearGradient>
+<linearGradient id="tail"><stop stop-color="#86bfff" stop-opacity="0"/><stop offset="1" stop-color="#d3f8ff"/></linearGradient>
+<radialGradient id="shine"><stop stop-color="#b6ecff" stop-opacity=".76"/><stop offset="1" stop-color="#74adff" stop-opacity="0"/></radialGradient>
+</defs><style>
+.bar,.comet{animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.23,.7,.22,1)}
+.bar{animation-name:fill}.comet{animation-name:travel}
+@keyframes fill{0%{transform:scaleX(0);opacity:0}5%{opacity:1}55%,94%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes travel{0%{transform:translateX(-161.28px);opacity:0}7%{opacity:1}55%,88%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bar,.comet{animation:none}}
+</style>
+<rect x="1" y="1" width="378" height="86" rx="14" fill="url(#panel)" stroke="#273344"/>
+<g transform="translate(15 22) scale(.34)"><path fill="#a9bacd" d="M125 50c-4-32-24-50-62-50C29 0 3 24 3 64c0 39 24 64 64 64 32 0 55-19 58-50H87c-2 11-8 20-20 20-21 0-24-16-24-33 0-23 8-35 22-35 13 0 20 7 22 20z" /></g>
+<g font-family="DejaVu Sans,Arial,sans-serif"><text x="71" y="40" fill="#edf4ff" font-size="24" font-weight="600">C</text><text x="359" y="40" fill="#b7dcff" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="21">56%</text></g>
+<rect x="71" y="56" width="288" height="7" rx="3.5" fill="#263348"/>
+<g transform="translate(71 56)"><g class="bar"><rect width="161.28" height="7" rx="3.5" fill="url(#fill)"/></g></g>
+<g transform="translate(232.28 59.5)"><g class="comet"><ellipse rx="22" ry="12" fill="url(#shine)"/><path d="M-43 0Q-10 -1 -1 -2L0 2Z" fill="url(#tail)"/><path d="M0 -7Q.7 -1 6 0Q.7 .8 0 7Q-.7 .8 -6 0Q-.7 -.8 0 -7" fill="#edfdff"/></g></g>
+</svg>

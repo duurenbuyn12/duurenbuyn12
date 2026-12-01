@@ -15,6 +15,17 @@ I'm AI major student. Trying to create some awesome things.
 
 <p>
   <img src="./assets/skills.svg" width="49%" alt="Python — 70%">
+  <img src="./assets/java.svg" width="49%" alt="Java — 61%">
+</p>
+
+<p>
+  <img src="./assets/c.svg" width="49%" alt="C — 56%">
+  <img src="./assets/html.svg" width="49%" alt="HTML — 32%">
+</p>
+
+<p>
+  <img src="./assets/css.svg" width="49%" alt="CSS — 32%">
+  <img src="./assets/javascript.svg" width="49%" alt="JavaScript — 32%">
 </p>
 
 ## Contribution Constellation
