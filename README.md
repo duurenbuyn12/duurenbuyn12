@@ -1,11 +1,13 @@
-![Duuren Buyn in front of a rotating blue black hole](./assets/orbit-banner.svg)
+<img src="./assets/orbit-banner.svg" width="100%" alt="Duuren Buyn in front of a rotating blue black hole">
 
 I'm AI major student. Trying to create some awesome things.
 
+![Daily quote](./assets/daily-quote-label.svg)
+
 <!-- daily-quote:start -->
-> “To affect the quality of the day, that is the highest of arts.”
->
-> — **Henry David Thoreau**, [*Walden*](https://www.gutenberg.org/ebooks/205)
+# “To affect the quality of the day, that is the highest of arts.”
+
+— **Henry David Thoreau**, [*Walden*](https://www.gutenberg.org/ebooks/205)
 <!-- daily-quote:end -->
 
 
