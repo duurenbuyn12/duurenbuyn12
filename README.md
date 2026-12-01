@@ -1,14 +1,14 @@
 ![Duuren Buyn — my name caught in the gravity of a black hole](./assets/orbit-banner.svg)
 
-I build web apps and explore how machine learning works. Right now I’m connecting a browser microphone to a speech-to-text API.
+I'm AI major student. Trying to create some awesome things.
 
-## Daily transmission
 
-<!-- daily-quote:start -->
-> “To affect the quality of the day, that is the highest of arts.”
->
+
+
+##“To affect the quality of the day, that is the highest of arts.”
+
 > — **Henry David Thoreau**, [*Walden*](https://www.gutenberg.org/ebooks/205)
-<!-- daily-quote:end -->
+
 
 ## On my workbench
 
