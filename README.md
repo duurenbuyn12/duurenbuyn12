@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/orbit-banner.svg">
-  <img src="./assets/accretion-loop.webp" width="100%" alt="Duuren Buyn framed by a rotating accretion disk">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/accretion-still.webp">
+  <img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/accretion-loop.webp?v=a99b530" width="100%" alt="A blue black hole with flowing rose, gold and emerald gas against a field of stars">
 </picture>
 
 I'm AI major student. Trying to create some awesome things.
