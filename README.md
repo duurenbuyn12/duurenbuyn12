@@ -4,8 +4,9 @@
 </picture>
 
 <!-- daily-quote:start -->
-<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="To affect the quality of the day, that is the highest of arts."></p>
-<p align="center">— <strong>Henry David Thoreau</strong>, <a href="https://www.gutenberg.org/ebooks/205"><em>Walden</em></a></p>
+<!-- 2026-12-02 -->
+<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="And the only way to do great work is to love what you do."></p>
+<p align="center">— <strong>Steve Jobs</strong>, <a href="https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"><em>2005 Stanford Commencement Address</em></a></p>
 <!-- daily-quote:end -->
 
 
