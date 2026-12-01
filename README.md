@@ -3,8 +3,6 @@
   <img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/accretion-loop.webp?v=a99b530" width="100%" alt="A blue black hole with flowing rose, gold and emerald gas against a field of stars">
 </picture>
 
-I'm AI major student. Trying to create some awesome things.
-
 <!-- daily-quote:start -->
 <p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="To affect the quality of the day, that is the highest of arts."></p>
 <p align="center">— <strong>Henry David Thoreau</strong>, <a href="https://www.gutenberg.org/ebooks/205"><em>Walden</em></a></p>
