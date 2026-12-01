@@ -13,7 +13,9 @@ I'm AI major student. Trying to create some awesome things.
 
 ## Skills
 
-![Python — 70%](./assets/skills.svg)
+<p>
+  <img src="./assets/skills.svg" width="49%" alt="Python — 70%">
+</p>
 
 ## Contribution Constellation
 
