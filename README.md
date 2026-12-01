@@ -30,4 +30,4 @@
 
 ![Past year of GitHub contributions shown as stars](./assets/contribution-constellation.svg)
 
-![Streak comet and latest project satellite](./assets/project-orbits.svg)
+![Commit Streak and latest project satellite](./assets/project-orbits.svg)
