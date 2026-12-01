@@ -30,7 +30,7 @@ def live():
     while days.get(end):
         streak += 1
         end -= timedelta(days=1)
-    query = f"author%3A{OWNER}+user%3A{OWNER}+-repo%3A{OWNER}%2F{OWNER}"
+    query = f"author%3A{OWNER}+user%3A{OWNER}"
     results = json.loads(fetch(f"https://api.github.com/search/commits?q={query}&sort=committer-date&order=desc&per_page=1"))
     if results.get("incomplete_results"):
         raise ValueError("Incomplete commit search")
