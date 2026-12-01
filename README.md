@@ -1,14 +1,14 @@
-![Duuren Buyn · Web development × Machine learning](./assets/orbit-banner.svg)
+![Duuren Buyn — my name caught in the gravity of a black hole](./assets/orbit-banner.svg)
 
 I build web apps and explore how machine learning works. Right now I’m connecting a browser microphone to a speech-to-text API.
 
-## Selected projects
+## Daily transmission
 
-| | Project | Inside the repo |
-| :---: | --- | --- |
-| ☕ | [**CafeWeb**](https://github.com/duurenbuyn12/CafeWeb) | A café website |
-| 🃏 | [**Muushig**](https://github.com/duurenbuyn12/Muushig) | My take on the Mongolian card game |
-| 🦌 | [**DeerShop**](https://github.com/duurenbuyn12/DeerShop-interface-java) | A shop interface built with Java |
+<!-- daily-quote:start -->
+> “To affect the quality of the day, that is the highest of arts.”
+>
+> — **Henry David Thoreau**, [*Walden*](https://www.gutenberg.org/ebooks/205)
+<!-- daily-quote:end -->
 
 ## On my workbench
 
