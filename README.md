@@ -1,4 +1,4 @@
-<img src="./assets/orbit-banner.svg" width="100%" alt="Duuren Buyn in front of a rotating blue black hole">
+<img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/orbit-banner.svg?v=cf45fb4" width="100%" alt="Duuren Buyn in front of a rotating blue black hole">
 
 I'm AI major student. Trying to create some awesome things.
 
