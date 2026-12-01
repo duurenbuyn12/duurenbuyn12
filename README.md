@@ -14,3 +14,7 @@ I'm AI major student. Trying to create some awesome things.
 ## Skills
 
 ![Python — 70%](./assets/skills.svg)
+
+## Contribution Constellation
+
+![Past year of GitHub contributions shown as stars](./assets/contribution-constellation.svg)
