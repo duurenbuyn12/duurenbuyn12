@@ -66,14 +66,18 @@ def render(n, active, phase=0, animated=True):
         x,y=rng.randrange(10,950),rng.randrange(9,248)
         out.append(f'<circle cx="{x}" cy="{y}" r="{rng.uniform(.4,1.1):.2f}" fill="#c2d5ff" opacity="{rng.uniform(.21,.62):.2f}"/>')
     out.append('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#eaf1ff"><text x="28" y="36" font-size="16">Streak comet</text><text x="432" y="36" font-size="16">Project orbits</text></g><path d="M400 25v205" stroke="#35415f"/>')
-    length=0 if not n else min(270,26+31*min(n,7)+5*max(0,n-7))
-    hx,hy=298,95
+    hx, hy = 298, 95
     if n:
-        for k in range(13):
-            off=(k-6)*1.3
-            path=f'M{hx-length:.1f} {hy+length*.36+off*2:.1f} Q{hx-length*.5:.1f} {hy+length*.35+off:.1f} {hx} {hy}'
-            out.append(f'<path d="{path}" fill="none" stroke="url(#trail)" stroke-width="{1.3+2*(1-abs(k-6)/7):.1f}" opacity=".72"/>')
-        out.append(f'<circle cx="{hx}" cy="{hy}" r="24" fill="url(#coma)"/><circle cx="{hx}" cy="{hy}" r="4" fill="white"/>')
+        # A fixed flight path keeps length independent of the daily streak.
+        intensity = 1 - math.exp(-(n - 1) / 10)
+        width = 6 + 30 * intensity
+        halo = 16 + 37 * intensity
+        for k in range(-8, 9):
+            offset = k / 8 * width
+            path = f'M84 {164+offset:.2f} Q170 {161+offset*.85:.2f} 242 {119+offset*.35:.2f} Q281 {99+offset*.16:.2f} {hx} {hy}'
+            out.append(f'<path d="{path}" fill="none" stroke="url(#trail)" stroke-width="{1+2.5*intensity:.2f}" opacity="{.36+.46*intensity:.2f}"/>')
+        out.append(f'<circle cx="{hx}" cy="{hy}" r="{halo:.2f}" fill="url(#coma)" opacity="{.56+.44*intensity:.2f}"/>')
+        out.append(f'<circle cx="{hx}" cy="{hy}" r="{2.8+4.4*intensity:.2f}" fill="#f3ffff"/>')
     else:
         out.append(f'<circle cx="{hx}" cy="{hy}" r="3" fill="#72819b"/>')
     out.append(f'<text x="28" y="211" font-family="DejaVu Sans,Arial" font-size="32" font-weight="bold" fill="#f0f4ff">{n}-day streak</text>')
