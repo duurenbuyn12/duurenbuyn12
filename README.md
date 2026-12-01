@@ -2,20 +2,11 @@
 
 I'm AI major student. Trying to create some awesome things.
 
-![Daily quote](./assets/daily-quote-label.svg)
-
 <!-- daily-quote:start -->
-# “To affect the quality of the day, that is the highest of arts.”
-
-— **Henry David Thoreau**, [*Walden*](https://www.gutenberg.org/ebooks/205)
+<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="To affect the quality of the day, that is the highest of arts."></p>
+<p align="center">— <strong>Henry David Thoreau</strong>, <a href="https://www.gutenberg.org/ebooks/205"><em>Walden</em></a></p>
 <!-- daily-quote:end -->
 
-
-## On my workbench
-
-- `JavaScript` · Capture audio in the browser and send the recording to a speech-to-text model.
-- `PyTorch` · Teach a small neural network to recognize handwritten digits using a larger teacher model.
-- `Java` · Build and evaluate expression trees from infix, prefix, and postfix notation.
 
 ## Skills
 
