@@ -32,7 +32,7 @@ class Calendar(HTMLParser):
             self.tip = None
 
 def star_level(n):
-    return sum(n >= start for start in (1, 5, 10, 20))
+    return sum(n >= start for start in (1, 5, 10, 15, 20))
 
 def render(days):
     first, last = min(days), max(days)
@@ -43,13 +43,12 @@ def render(days):
         return 65 + pitch * col, 82 + pitch * row
 
     width = position(last)[0] + 35
-    colors = ["#344155", "#74acd9", "#92d9ff", "#c4a6ff", "#ffd082"]
-    radii = [1.2, 2.4, 3.35, 4.15, 4.7]
-    peak = max(days.values())
+    colors = ["#344155", "#edf2fa", "#ffdc67", "#ff686f", "#619fff", "#c574ff"]
+    radii = [1.2, 2.2, 2.9, 3.45, 4.05, 4.6]
     total = sum(days.values())
     pieces = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 231" role="img" aria-labelledby="title desc">',
               f'<title id="title">Contribution Constellation · {total} contributions</title>',
-              '<desc id="desc">One star per calendar day. Brightness and size increase at 1, 5, 10 and 20 contributions. Lines join consecutive active days.</desc>',
+              '<desc id="desc">One star per calendar day. Brightness and size increase at 1, 5, 10, 15 and 20 contributions. Lines join consecutive active days.</desc>',
               '<style>.peak{animation:glimmer 4.5s ease-in-out infinite alternate}@keyframes glimmer{from{opacity:.48}to{opacity:1}}@media(prefers-reduced-motion:reduce){.peak{animation:none}}</style>',
               f'<rect x=".5" y=".5" width="{width-1}" height="230" rx="16" fill="#0b111c" stroke="#263245"/>',
               '<g font-family="system-ui,sans-serif" fill="#a2b2c9">',
@@ -85,6 +84,9 @@ def render(days):
         if level >= 3:
             extent = rad + 2.4
             result.append(f'<path transform="translate({x} {y})" d="M0 {-extent} Q1 -1 {extent} 0 Q1 1 0 {extent} Q-1 1 {-extent} 0 Q-1 -1 0 {-extent}" fill="{c}"/>')
+        if level >= 4:
+            ray = rad + 1.1
+            result.append(f'<path transform="translate({x} {y})" d="M{-ray} {-ray} L{ray} {ray} M{-ray} {ray} L{ray} {-ray}" stroke="{c}" stroke-width=".9" opacity=".8"/>')
         result.append(f'<circle cx="{x}" cy="{y}" r="{rad}" fill="{c}"/>')
         if level >= 3:
             result.append(f'<circle cx="{x}" cy="{y}" r="1.75" fill="#fff5e5"/>')
@@ -93,9 +95,9 @@ def render(days):
         return ''.join(result)
     for day, count in sorted(days.items()):
         x, y = position(day)
-        pieces.append(f'<g><title>{day}: {count} contributions</title>{star(x,y,star_level(count),count==peak and count>=20)}</g>')
-    for index, label in enumerate(("0", "1–4", "5–9", "10–19", "20+")):
-        x = width-346 + index*65
+        pieces.append(f'<g><title>{day}: {count} contributions</title>{star(x,y,star_level(count),count >= 20)}</g>')
+    for index, label in enumerate(("0", "1–4", "5–9", "10–14", "15–19", "20+")):
+        x = width-414 + index*65
         pieces.append(star(x,209,index)+f'<text x="{x+11}" y="213" font-family="system-ui,sans-serif" font-size="11" fill="#b0bed2">{label}</text>')
     pieces.append('</svg>')
     return '\n'.join(pieces) + '\n'
