@@ -60,15 +60,25 @@ def render(repos, commits):
 
     for i in range(commits):
         dot(i % max(1,len(repos)), (i*.61803398875+.03)%1, "#90caff", 2.35, "commit")
-    for j in range(len(repos)):
-        dot(j, (j*.61803398875+.49)%1, "#ffd08d", 4.1, "repository")
+    # Keep the markers at full pixel size and at a real position even without CSS.
+    for j, name in enumerate(repos):
+        a, b = orbit_axes(j)
+        start = 2*pi*((j*.61803398875+.49)%1)
+        x, y = a*cos(start), b*sin(start)
+        frames = []
+        for step in range(49):
+            angle = start + 2*pi*step/48
+            dx, dy = a*cos(angle)-x, b*sin(angle)-y
+            frames.append(f'{100*step/48:.3f}%{{transform:translate({dx:.2f}px,{dy:.2f}px)}}')
+        out.append(f'<style>@keyframes repo{j}{{{"".join(frames)}}}@media(prefers-reduced-motion:no-preference){{.repo{j}{{animation:repo{j} {44+11*j}s linear infinite}}}}</style>')
+        out.append(f'<g data-kind="repository" transform="translate({x:.2f} {y:.2f})"><g class="repo{j}"><title>{escape(name)}</title><circle r="13" fill="#ffcb26" opacity=".18"/><circle r="8.6" fill="#161829"/><circle r="7" fill="#ffcf24" stroke="#fff5a0" stroke-width="1.5"/><circle cx="-1.8" cy="-2" r="2" fill="#fff8bf"/></g></g>')
     out.append('<g transform="rotate(-8)">')
     out.append('<circle r="46" fill="url(#body)"/><g clip-path="url(#sphere)" fill="none">')
     for j in range(15):
         y=-44+j*6
         out.append(f'<path d="M-51 {y}q47 15 102 -1" stroke="{("#fff0c9","#996f69","#d3ac94")[j%3]}" stroke-width="{2+j%3}" opacity=".27"/>')
     out.append('</g>')
-    out.append(f'''</g></g><g font-family="system-ui,sans-serif" font-size="14" fill="#cfdae9"><circle cx="32" cy="302" r="4" fill="#ffd08d"/><text x="44" y="307">{len(repos)} repo rings</text><circle cx="198" cy="302" r="3" fill="#90caff"/><text x="210" y="307">{commits} commit moons</text></g></g><rect x=".5" y=".5" width="959" height="329" rx="17" fill="none" stroke="#303b50"/></svg>''')
+    out.append(f'''</g></g><g font-family="system-ui,sans-serif" font-size="14" fill="#cfdae9"><circle cx="32" cy="302" r="6" fill="#ffcf24"/><text x="44" y="307">{len(repos)} repositories</text><circle cx="198" cy="302" r="3" fill="#90caff"/><text x="210" y="307">{commits} commit moons</text></g></g><rect x=".5" y=".5" width="959" height="329" rx="17" fill="none" stroke="#303b50"/></svg>''')
     return '\n'.join(out)+'\n'
 
 if __name__ == "__main__":
