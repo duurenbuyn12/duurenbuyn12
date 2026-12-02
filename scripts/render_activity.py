@@ -35,13 +35,13 @@ def live():
     if results.get("incomplete_results"):
         raise ValueError("Incomplete commit search")
     items = results["items"]
-    return streak, items[0]["repository"]["name"] if items else None
+    return streak, items[0] if items else None
 
 def orbit(t):
     a = 2*math.pi*(t-.12)
     return 41*math.cos(a), 17*math.sin(a)
 
-def render(n, active, phase=0, animated=True):
+def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
     projects = PROJECTS.copy()
     if active and active not in projects:
         projects[-1] = active
@@ -88,7 +88,7 @@ def render(n, active, phase=0, animated=True):
             out.append('<ellipse rx="32" ry="6" transform="rotate(-22)" fill="none" stroke="#e6b992" stroke-width="2.8"/>')
         if active==name:
             px,py=orbit(phase)
-            out.append(f'<ellipse rx="41" ry="17" stroke="#a6b4e1" opacity=".58" stroke-width="1" fill="none"/><g class="craft" transform="translate({px:.2f} {py:.2f})"><g transform="rotate(-24)"><path d="M-10 0H10" stroke="#f4e8bd" stroke-width="2"/><path d="M-13 -4h8v8h-8zM5 -4h8v8H5z" fill="#639df4" stroke="#c4d8ff"/><rect x="-3" y="-4" width="6" height="8" rx="1" fill="#ffe49f"/><path d="M0 -4v-4" stroke="#fcf7dc"/></g></g>')
+            out.append(f'<ellipse rx="41" ry="17" stroke="#a6b4e1" opacity=".58" stroke-width="1" fill="none"/><g class="craft" transform="translate({px:.2f} {py:.2f})"><a href="{escape(url)}"><title>{escape(tooltip)}</title><circle r="16" fill="transparent"/><g transform="rotate(-24)"><path d="M-10 0H10" stroke="#f4e8bd" stroke-width="2"/><path d="M-13 -4h8v8h-8zM5 -4h8v8H5z" fill="#639df4" stroke="#c4d8ff"/><rect x="-3" y="-4" width="6" height="8" rx="1" fill="#ffe49f"/><path d="M0 -4v-4" stroke="#fcf7dc"/></g></a></g>')
         label="DeerShop" if name=="DeerShop-interface-java" else name
         out.append(f'<text text-anchor="middle" y="77" font-family="DejaVu Sans,Arial" font-size="{14 if len(label)<16 else 11}" fill="#e5edff">{escape(label)}</text>')
         if name==active:
@@ -97,6 +97,17 @@ def render(n, active, phase=0, animated=True):
     return ''.join(out)+'</svg>\n'
 
 if __name__=="__main__":
-    streak,project=live()
-    Path(sys.argv[1]).write_text(render(streak,project),encoding="utf-8")
+    streak,item=live()
+    project = item["repository"]["name"] if item else None
+    url = item["html_url"] if item else ""
+    tooltip = f'{project} · {item["sha"][:7]} · {item["commit"]["message"].splitlines()[0]}' if item else "No public commits"
+    Path(sys.argv[1]).write_text(render(streak,project,tooltip=tooltip,url=url),encoding="utf-8")
+    if len(sys.argv) > 2:
+        readme = Path(sys.argv[2])
+        start, end = "<!-- project-orbits:start -->", "<!-- project-orbits:end -->"
+        before, block = readme.read_text(encoding="utf-8").split(start)
+        _, after = block.split(end)
+        image = f'<img src="./assets/project-orbits.svg" width="100%" alt="Streak comet and latest project satellite" title="{escape(tooltip)}">'
+        link = f'<a href="{escape(url)}" title="{escape(tooltip)}">{image}</a>' if item else image
+        readme.write_text(f"{before}{start}\n{link}\n{end}{after}",encoding="utf-8")
     print(streak,project)

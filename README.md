@@ -31,6 +31,8 @@
 
 ![Past year of GitHub contributions shown as stars](./assets/contribution-constellation.svg)
 
-![Saturn and its repository and commit moons](./assets/saturn.svg)
+![Saturn with one ring per public repository and one moon per commit](./assets/saturn.svg)
 
-![Commit Streak and latest project satellite](./assets/project-orbits.svg)
+<!-- project-orbits:start -->
+<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/ee111a293c9a3aec780f54fde50cca588eea2224" title="duurenbuyn12 · ee111a2 · Add Saturn with a moon for every public repository and indexed commit"><img src="./assets/project-orbits.svg" width="100%" alt="Streak comet and latest project satellite" title="duurenbuyn12 · ee111a2 · Add Saturn with a moon for every public repository and indexed commit"></a>
+<!-- project-orbits:end -->
