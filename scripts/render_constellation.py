@@ -102,6 +102,62 @@ def render(days):
     pieces.append('</svg>')
     return '\n'.join(pieces) + '\n'
 
+def update_readme(days, readme, svg_path):
+    """Use native HTML image titles so each star can be hovered on the profile."""
+    first = min(days)
+    first -= dt.timedelta(days=(first.weekday()+1)%7)
+    last = max(days)
+    one = dt.timedelta(days=1)
+    weeks = (last-first).days//7+1
+    cell_width = 92/weeks
+    base = "assets/constellation-stars"
+    asset_dir = svg_path.parent / "constellation-stars"
+    asset_dir.mkdir(exist_ok=True)
+
+    def save_icon(name,body,view="0 0 16 16"):
+        (asset_dir / (name+".svg")).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}">{body}</svg>\n',encoding="utf-8")
+
+    axis=[]
+    for day in sorted(days):
+        if day.day==1:
+            pct=6+cell_width*((day-first).days//7+.5)
+            axis.append(f'<text x="{min(98,pct)*10:.1f}" y="13" text-anchor="middle">{day:%b}</text>')
+    save_icon("months",'<g fill="#8396ae" font-family="system-ui,sans-serif" font-size="12">'+''.join(axis)+'</g>',"0 0 1000 18")
+    for level in range(6):
+        c=["#344155","#edf2fa","#ffdc67","#ff686f","#619fff","#c574ff"][level]
+        radius=[1.2,2.2,2.9,3.45,4.05,4.6][level]
+        for mask in range(4 if level else 1):
+            parts=['<rect width="16" height="16" fill="#0b111c"/>']
+            if mask&1: parts.append('<path d="M8 0V8" stroke="#7b8ba6"/>')
+            if mask&2: parts.append('<path d="M8 8v8" stroke="#7b8ba6"/>')
+            if level>=2: parts.append(f'<circle cx="8" cy="8" r="{radius+2}" fill="{c}" opacity=".16"/>')
+            if level>=3: parts.append(f'<path d="M8 1.2 10 6 15 8 10 10 8 15 6 10 1 8 6 6Z" fill="{c}"/>')
+            if level>=4: parts.append(f'<path d="m3 3 10 10m0-10L3 13" stroke="{c}"/>')
+            parts.append(f'<circle cx="8" cy="8" r="{radius}" fill="{c}"/>')
+            if level>=3: parts.append('<circle cx="8" cy="8" r="1.6" fill="white"/>')
+            if level==5: parts.append('<style>@keyframes glow{to{opacity:.35}}@media(prefers-reduced-motion:no-preference){.halo{animation:glow 2s ease-in-out infinite alternate}}</style><circle class="halo" cx="8" cy="8" r="7.35" fill="none" stroke="#c574ff" stroke-width=".8"/>')
+            save_icon(f"{level}-{mask}",''.join(parts))
+    rows=[f'**{sum(days.values())} contributions** · {min(days):%b %Y} – {last:%b %Y}', '', f'<img src="./{base}/months.svg" width="100%" alt="Months">', '', '<p>']
+    for row,label in enumerate(("Sun","Mon","Tue","Wed","Thu","Fri","Sat")):
+        save_icon(label,f'<text x="2" y="12" fill="#8396ae" font-family="system-ui,sans-serif" font-size="10">{label}</text>',"0 0 52 16")
+        cells=[f'<img src="./{base}/{label}.svg" width="6%" alt="{label}">']
+        for col in range(weeks):
+            day=first+dt.timedelta(days=7*col+row)
+            if day not in days:
+                if day<min(days):
+                    cells.append(f'<img src="./{base}/0-0.svg" width="{cell_width:.3f}%" alt="">')
+                continue
+            n=days[day]
+            mask=(int(bool(days.get(day-one)))+2*int(bool(days.get(day+one)))) if n else 0
+            tip=f"{day} · {n} contribution"+("" if n==1 else "s")
+            cells.append(f'<img src="./{base}/{star_level(n)}-{mask}.svg" width="{cell_width:.3f}%" title="{tip}" alt="{tip}">')
+        rows.append(''.join(cells)+('<br>' if row<6 else ''))
+    rows.extend(['</p>', '', ' · '.join(f'<img src="./{base}/{i}-0.svg" width="16" alt=""> {label}' for i,label in enumerate(("0","1–4","5–9","10–14","15–19","20+")))])
+    start,end="<!-- constellation:start -->","<!-- constellation:end -->"
+    before,tail=readme.read_text(encoding="utf-8").split(start)
+    _,after=tail.split(end)
+    readme.write_text(before+start+'\n'+'\n'.join(rows)+'\n'+end+after,encoding="utf-8")
+
 if __name__ == "__main__":
     url = "https://github.com/users/duurenbuyn12/contributions"
     request = Request(url, headers={"User-Agent": "contribution-constellation", "Accept-Language": "en"})
@@ -112,3 +168,6 @@ if __name__ == "__main__":
     if not 365 <= len(days) <= 372 or (max(days)-min(days)).days + 1 != len(days):
         raise ValueError("Incomplete calendar from GitHub")
     Path(sys.argv[1]).write_text(render(days),encoding="utf-8")
+
+    if len(sys.argv) > 2:
+        update_readme(days, Path(sys.argv[2]), Path(sys.argv[1]))
