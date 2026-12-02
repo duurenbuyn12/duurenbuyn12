@@ -4,8 +4,8 @@
 </picture>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="./assets/intro-mobile.svg">
-  <img width="100%" src="./assets/intro-astronaut.svg?v=portrait" alt="Hi, I’m Duuren. I study AI and build things to understand how they work. Lately, I’ve been exploring how computers recognize speech and handwriting.">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-mobile.svg?v=sketch2">
+  <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-astronaut.svg?v=sketch2" alt="Hi, I’m Duuren Buyn. I study AI and build things to understand how they work. Lately, I’ve been exploring how computers recognize speech and handwriting.">
 </picture>
 
 <!-- daily-quote:start -->
