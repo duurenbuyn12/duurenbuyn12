@@ -31,7 +31,7 @@
 
 ![Past year of GitHub contributions shown as stars](./assets/contribution-constellation.svg)
 
-![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=open-orbits)
+![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=gold-repo-dots)
 
 <!-- project-orbits:start -->
 <a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/fdb5818bbcf79a62fa0d1a3984e1a95dc499f972" title="duurenbuyn12 · fdb5818 · Form Saturn’s rings from repositories and show the satellite’s latest commit on hover"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=f9da9e1cd31a" width="100%" alt="Streak comet and latest project satellite" title="duurenbuyn12 · fdb5818 · Form Saturn’s rings from repositories and show the satellite’s latest commit on hover"></a>

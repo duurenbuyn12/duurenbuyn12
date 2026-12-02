@@ -33,7 +33,7 @@ def render(repos, commits):
     rng = random.Random(106)
     out = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="t d">
 <title id="t">Saturn · {len(repos)} rings · {commits} moons</title>
-<desc id="d">{len(repos)} golden rings for public repositories and {commits} blue moons for indexed commits authored by {OWNER} in those repositories.</desc>
+<desc id="d">{len(repos)} golden rings, each with a gold dot for its repository, and {commits} blue moons for indexed commits authored by {OWNER} in those repositories.</desc>
 <defs>
 <radialGradient id="sky"><stop stop-color="#1e2538"/><stop offset="1" stop-color="#0a101a"/></radialGradient>
 <radialGradient id="body" cx=".26" cy=".18" r=".92"><stop stop-color="#fff1b0"/><stop offset=".38" stop-color="#f1cf7d"/><stop offset=".7" stop-color="#bb964f"/><stop offset=".94" stop-color="#746036"/><stop offset="1" stop-color="#3e3948"/></radialGradient>
@@ -53,13 +53,15 @@ def render(repos, commits):
     for j,name in enumerate(repos):
         a,b = orbit_axes(j)
         out.append(f'<ellipse rx="{a:.2f}" ry="{b:.2f}" fill="none" stroke="url(#ice)" stroke-width="1" opacity=".55"><title>{escape(name)}</title></ellipse>')
-    for i in range(commits):
-        j = i % max(1, len(repos))
+    def dot(j, phase, color, rad, kind):
         a,b = orbit_axes(j)
-        phase=(i*.61803398875+.03)%1
         t=2*pi*phase; period=44+11*j
-        color,rad=("#90caff",2.35)
-        out.append(f'<g transform="scale({a:.2f} {b:.2f})"><g class="moon" style="--period:{period}s;--delay:{-period*phase:.4f}s" transform="translate({cos(t):.6f} {sin(t):.6f})"><g transform="scale({1/a:.8f} {1/b:.8f})"><circle r="{rad*1.7:.2f}" fill="{color}" opacity=".12"/><circle r="{rad}" fill="{color}"/></g></g></g>')
+        out.append(f'<g data-kind="{kind}" transform="scale({a:.2f} {b:.2f})"><g class="moon" style="--period:{period}s;--delay:{-period*phase:.4f}s" transform="translate({cos(t):.6f} {sin(t):.6f})"><g transform="scale({1/a:.8f} {1/b:.8f})"><circle r="{rad*1.7:.2f}" fill="{color}" opacity=".12"/><circle r="{rad}" fill="{color}"/></g></g></g>')
+
+    for i in range(commits):
+        dot(i % max(1,len(repos)), (i*.61803398875+.03)%1, "#90caff", 2.35, "commit")
+    for j in range(len(repos)):
+        dot(j, (j*.61803398875+.49)%1, "#ffd08d", 4.1, "repository")
     out.append('<g transform="rotate(-8)">')
     out.append('<circle r="46" fill="url(#body)"/><g clip-path="url(#sphere)" fill="none">')
     for j in range(15):
