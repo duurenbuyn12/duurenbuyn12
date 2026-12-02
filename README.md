@@ -31,4 +31,6 @@
 
 ![Past year of GitHub contributions shown as stars](./assets/contribution-constellation.svg)
 
+![Saturn and its repository and commit moons](./assets/saturn.svg)
+
 ![Commit Streak and latest project satellite](./assets/project-orbits.svg)
