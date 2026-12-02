@@ -3,15 +3,10 @@
   <img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/accretion-loop.webp?v=a99b530" width="100%" alt="A blue black hole with flowing rose, gold and emerald gas against a field of stars">
 </picture>
 
-<img align="left" width="31%" src="./assets/intro-astronaut.svg" alt="A waving pixel astronaut with a tiny orbiting rocket">
-
-### Hi, I’m Duuren.
-
-I study AI and build things to understand how they work.
-
-Lately, I’ve been exploring how computers recognize speech and handwriting.
-
-<br clear="all">
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/intro-mobile.svg">
+  <img width="100%" src="./assets/intro-astronaut.svg?v=portrait" alt="Hi, I’m Duuren. I study AI and build things to understand how they work. Lately, I’ve been exploring how computers recognize speech and handwriting.">
+</picture>
 
 <!-- daily-quote:start -->
 <!-- 2026-12-02 -->
