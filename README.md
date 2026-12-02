@@ -39,7 +39,7 @@ Lately, I’ve been exploring how computers recognize speech and handwriting.
 
 ## Contribution Constellation
 
-![Past year of GitHub contributions shown as stars](./assets/contribution-constellation.svg)
+![Past year of GitHub contributions shown as stars](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/contribution-constellation.svg?v=20261202)
 
 ![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=bright-repo-markers)
 
