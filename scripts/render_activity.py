@@ -1,4 +1,5 @@
 """Render a comet from the public contribution streak and a project-tracking satellite."""
+from hashlib import sha256
 import json
 import math
 import random
@@ -101,13 +102,15 @@ if __name__=="__main__":
     project = item["repository"]["name"] if item else None
     url = item["html_url"] if item else ""
     tooltip = f'{project} · {item["sha"][:7]} · {item["commit"]["message"].splitlines()[0]}' if item else "No public commits"
-    Path(sys.argv[1]).write_text(render(streak,project,tooltip=tooltip,url=url),encoding="utf-8")
+    svg = render(streak,project,tooltip=tooltip,url=url)
+    Path(sys.argv[1]).write_text(svg,encoding="utf-8")
     if len(sys.argv) > 2:
         readme = Path(sys.argv[2])
         start, end = "<!-- project-orbits:start -->", "<!-- project-orbits:end -->"
         before, block = readme.read_text(encoding="utf-8").split(start)
         _, after = block.split(end)
-        image = f'<img src="./assets/project-orbits.svg" width="100%" alt="Streak comet and latest project satellite" title="{escape(tooltip)}">'
+        version = sha256(svg.encode()).hexdigest()[:12]
+        image = f'<img src="https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/assets/project-orbits.svg?v={version}" width="100%" alt="Streak comet and latest project satellite" title="{escape(tooltip)}">'
         link = f'<a href="{escape(url)}" title="{escape(tooltip)}">{image}</a>' if item else image
         readme.write_text(f"{before}{start}\n{link}\n{end}{after}",encoding="utf-8")
     print(streak,project)
