@@ -9,9 +9,9 @@
 </picture>
 
 <!-- daily-quote:start -->
-<!-- 2026-12-02 -->
-<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="And the only way to do great work is to love what you do."></p>
-<p align="center">— <strong>Steve Jobs</strong>, <a href="https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"><em>2005 Stanford Commencement Address</em></a></p>
+<!-- 2026-12-03 -->
+<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="If there is no struggle there is no progress."></p>
+<p align="center">— <strong>Frederick Douglass</strong>, <a href="https://libraryweb.org/~digitized/books/Two_Speeches_by_Frederick_Douglass.pdf#page=24"><em>West India Emancipation</em> (1857), p. 22</a></p>
 <!-- daily-quote:end -->
 
 
