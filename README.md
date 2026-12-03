@@ -9,9 +9,9 @@
 </picture>
 
 <!-- daily-quote:start -->
-<!-- 2026-12-03 -->
-<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="If there is no struggle there is no progress."></p>
-<p align="center">— <strong>Frederick Douglass</strong>, <a href="https://libraryweb.org/~digitized/books/Two_Speeches_by_Frederick_Douglass.pdf#page=24"><em>West India Emancipation</em> (1857), p. 22</a></p>
+<!-- 2026-12-04 -->
+<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="One half of the world cannot understand the pleasures of the other."></p>
+<p align="center">— <strong>Jane Austen</strong>, <a href="https://en.wikisource.org/wiki/Page:Austen_-_Emma,_vol._I,_1816.djvu/181"><em>Emma</em>, vol. I, p. 171</a></p>
 <!-- daily-quote:end -->
 
 
