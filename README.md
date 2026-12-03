@@ -4,8 +4,8 @@
 </picture>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-mobile.svg?v=crew-details">
-  <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-astronaut.svg?v=crew-details" alt="Duuren Buyn (@duurenbuyn12). FIELD: Artificial intelligence student. OS: Windows. LANGUAGES: Java · Python · C · JavaScript. WEB: HTML · CSS. FRAMEWORK: PyTorch. TOOLS: VS Code · Eclipse · GitHub.">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-mobile.svg?v=crew-details-2">
+  <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-astronaut.svg?v=crew-details-2" alt="Duuren Buyn (@duurenbuyn12). FIELD: MUST-SICT-AI. OS: Windows 11. LANGUAGES: Python · Java · C. FRONT-END: HTML · CSS · JavaScript. FRAMEWORK: PyTorch. TOOLS: VS Code · Eclipse · GitHub.">
 </picture>
 
 <!-- daily-quote:start -->
