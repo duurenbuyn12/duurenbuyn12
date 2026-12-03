@@ -5,6 +5,9 @@
 <linearGradient id="fill"><stop stop-color="#75519e"/><stop offset=".68" stop-color="#bdacff"/><stop offset="1" stop-color="#bdacff"/></linearGradient>
 <linearGradient id="tail"><stop stop-color="#86bfff" stop-opacity="0"/><stop offset="1" stop-color="#d3f8ff"/></linearGradient>
 <radialGradient id="shine"><stop stop-color="#b6ecff" stop-opacity=".76"/><stop offset="1" stop-color="#bdacff" stop-opacity="0"/></radialGradient>
+<clipPath id="card-edge"><rect x="2" y="2" width="376" height="84" rx="13"/></clipPath>
+<linearGradient id="planet-surface" x2="0" y2="1"><stop stop-color="#bdacff" stop-opacity=".48"/><stop offset=".45" stop-color="#bdacff" stop-opacity=".14"/><stop offset="1" stop-color="#141625"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#bdacff" stop-opacity="0"/><stop offset=".52" stop-color="#bdacff" stop-opacity=".92"/><stop offset="1" stop-color="#bdacff" stop-opacity=".28"/></linearGradient>
 </defs><style>
 .bar,.comet{animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.23,.7,.22,1)}
 .bar{animation-name:fill}.comet{animation-name:travel}
@@ -16,6 +19,11 @@
 <g fill="#d1d6ff" opacity=".46"><circle cx="54" cy="33" r="0.85"/><circle cx="111" cy="64" r="0.55"/><circle cx="168" cy="23" r="0.55"/><circle cx="225" cy="54" r="0.55"/><circle cx="282" cy="13" r="0.85"/><circle cx="339" cy="44" r="0.55"/><circle cx="34" cy="75" r="0.55"/><circle cx="91" cy="34" r="0.55"/><circle cx="148" cy="65" r="0.85"/><circle cx="205" cy="24" r="0.55"/><circle cx="262" cy="55" r="0.55"/><circle cx="319" cy="14" r="0.55"/><circle cx="14" cy="45" r="0.85"/><circle cx="71" cy="76" r="0.55"/><circle cx="128" cy="35" r="0.55"/><circle cx="185" cy="66" r="0.55"/><circle cx="242" cy="25" r="0.85"/><circle cx="299" cy="56" r="0.55"/><circle cx="356" cy="15" r="0.55"/><circle cx="51" cy="46" r="0.55"/></g>
 <circle cx="37" cy="44" r="27" fill="#bdacff" fill-opacity=".06" stroke="#bdacff" stroke-opacity=".2"/>
 <path d="M72 70h288" stroke="#748098" stroke-opacity=".25" stroke-dasharray="1 14.95"/>
+<g clip-path="url(#card-edge)">
+  <path d="M246 95 Q311 63 387 72 V92 H246Z" fill="url(#planet-surface)"/>
+  <path d="M246 95 Q311 63 387 72" fill="none" stroke="url(#rim)" stroke-width="6" opacity=".15"/>
+  <path d="M246 95 Q311 63 387 72" fill="none" stroke="url(#rim)" stroke-width="1.6"/>
+</g>
 <g transform="translate(15 22) scale(.34)"><path fill="#a9bacd" d="M125 50c-4-32-24-50-62-50C29 0 3 24 3 64c0 39 24 64 64 64 32 0 55-19 58-50H87c-2 11-8 20-20 20-21 0-24-16-24-33 0-23 8-35 22-35 13 0 20 7 22 20z" /></g>
 <g font-family="DejaVu Sans Mono,monospace"><text x="71" y="40" fill="#edf4ff" font-size="24" font-weight="600">C</text><text x="359" y="40" fill="#bdacff" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="21">56%</text></g>
 <rect x="71" y="56" width="288" height="7" rx="3.5" fill="#263348"/>
