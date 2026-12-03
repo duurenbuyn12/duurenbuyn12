@@ -4,8 +4,8 @@
 </picture>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-mobile.svg?v=pixel-visor">
-  <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-astronaut.svg?v=pixel-visor" alt="Hi, I’m Duuren Buyn. I study AI and build things to understand how they work. Lately, I’ve been exploring how computers recognize speech and handwriting.">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-mobile.svg?v=astronaut-id">
+  <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-astronaut.svg?v=astronaut-id" alt="Duuren Buyn (@duurenbuyn12), AI student. Windows. Java, Python, C and JavaScript. VS Code, Eclipse and GitHub. Built Java expression trees and trained a CNN on MNIST. Now learning to send microphone audio to a speech-to-text API.">
 </picture>
 
 <!-- daily-quote:start -->
