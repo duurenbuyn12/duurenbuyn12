@@ -1,5 +1,8 @@
 """Render a comet from the public contribution streak and a project-tracking satellite."""
+from base64 import b64encode
 from hashlib import sha256
+import struct
+import zlib
 import json
 import math
 import os
@@ -125,24 +128,42 @@ def comet(n):
             t = max(0, (n-low)/(high-low))
             color = tuple(round(a + (b-a)*t) for a,b in zip(start,end))
             break
-    tint = "#%02x%02x%02x" % color
     length = 44 + 315 * (n-1)/(n+9)
-    width = 4 + 47 * length/326
-    layers = ['<g transform="translate(43 162) rotate(-20)">',
-              '<defs><linearGradient id="fade"><stop stop-color="white"/>'
-              '<stop offset=".35" stop-color="white" stop-opacity=".85"/>'
-              '<stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>'
-              '<mask id="tail-fade" maskUnits="userSpaceOnUse" x="-2" y="-60" width="365" height="120">'
-              f'<rect x="0" y="-60" width="{length:.2f}" height="120" fill="url(#fade)"/></mask></defs>',
-              '<g mask="url(#tail-fade)">']
-    # Nested translucent silhouettes form a smooth bloom around a narrow white core.
-    for pigment, scale, opacity in [(tint, 1.12, .09), ("#ffffff", .40, .10)]:
-        for i in range(32, 0, -1):
-            spread = scale * i/32
-            h, w = 4*spread, width*spread
-            layers.append(f'<path d="M0 0 Q7 {-h:.2f} 15 {-h:.2f} L{length:.2f} {-w:.2f} '
-                          f'V{w:.2f} L15 {h:.2f} Q7 {h:.2f} 0 0Z" fill="{pigment}" opacity="{opacity}"/>')
-    return "".join(layers) + "</g></g>"
+    max_radius = 4 + 47 * length/326
+    # A transparent sprite preserves the stars beneath the faint outer glow.
+    # Two samples per SVG unit keep the small, pointed core sharp on retina screens.
+    scale = 2
+    height = 2 * math.ceil(3 * max_radius)
+    w, h = math.ceil(length * scale), height * scale
+    pixels = bytearray((1 + w*4)*h)
+    for x in range(w):
+        u = (x + .5)/scale
+        t = min(1, u/length)
+        radius = (4 + (max_radius-4)*t**.88) * min(1, u/15)**.51
+        fade = (1-t**1.55)**1.55
+        for y in range(max(0, int(h/2-3*radius*scale)), min(h, math.ceil(h/2+3*radius*scale))):
+            d2 = ((y+.5-h/2)/(scale*radius))**2
+            halo = .18 * math.exp(-.5*d2) * fade
+            edge = math.exp(-2*d2) * fade
+            core = (math.exp(-5.8*d2) * fade * (1-.55*t))**1.5
+            alpha = core + (1-core)*(edge + (1-edge)*halo)
+            if alpha < .5/255:
+                continue
+            white = core/alpha
+            offset = y*(1+4*w) + 1 + 4*x
+            pixels[offset:offset+4] = bytes([round(v+(255-v)*white) for v in color] + [round(255*alpha)])
+
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag+data))
+
+    png = (bytes.fromhex("89504e470d0a1a0a")
+           + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
+           + chunk(b"IDAT", zlib.compress(pixels, 9)) + chunk(b"IEND", b""))
+    data = b64encode(png).decode("ascii")
+    return (f'<image transform="translate(43 162) rotate(-20)" y="{-height/2}" '
+            f'width="{w/scale}" height="{height}" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'xlink:href="data:image/png;base64,{data}"/>')
+
 
 def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
     projects = PROJECTS.copy()
