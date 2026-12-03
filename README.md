@@ -55,5 +55,5 @@
 ![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=bright-repo-markers)
 
 <!-- project-orbits:start -->
-<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/53ed69030d9d87faacee5c6929cfdbb840df3cd9" title="duurenbuyn12 · 53ed690 · Refresh profile quote for 2026-12-03 with Frederick Douglass"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=d5f82b589657" width="100%" alt="Streak comet and latest project satellite" title="duurenbuyn12 · 53ed690 · Refresh profile quote for 2026-12-03 with Frederick Douglass"></a>
+<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/af96ef671e5a9a1a8f6a3cad88465b4fe98f98f2" title="duurenbuyn12 · af96ef6 · Match the right inset of the rocket frame to its top inset"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=713f03ccd804" width="100%" alt="Commit Streak and latest project satellite" title="duurenbuyn12 · af96ef6 · Match the right inset of the rocket frame to its top inset"></a>
 <!-- project-orbits:end -->

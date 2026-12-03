@@ -2,13 +2,16 @@
 from hashlib import sha256
 import json
 import math
+import os
 import random
 import sys
-from datetime import timedelta
+from datetime import datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-from render_constellation import Calendar
+
 
 OWNER = "duurenbuyn12"
 PROJECTS = ["CafeWeb", "Muushig", "DeerShop-interface-java"]
@@ -18,25 +21,93 @@ def fetch(url):
     with urlopen(request, timeout=30) as response:
         return response.read().decode()
 
-def live():
-    calendar = Calendar()
-    calendar.feed(fetch(f"https://github.com/users/{OWNER}/contributions"))
-    days = {day: calendar.counts[key] for key, day in calendar.dates.items()}
-    if len(days) < 365:
-        raise ValueError("Incomplete public calendar")
-    end = max(days)
-    if not days[end]:  # An unfinished day does not break yesterday's run.
-        end -= timedelta(days=1)
-    streak = 0
-    while days.get(end):
-        streak += 1
-        end -= timedelta(days=1)
+LOCAL_ZONE = ZoneInfo("Asia/Ulaanbaatar")
+
+def daily_activity(now):
+    """Yield one GitHub contribution flag per local day, newest first."""
+    token = os.environ["GITHUB_TOKEN"]
+    day = now.astimezone(LOCAL_ZONE).date()
+    while True:
+        fields = []
+        for index in range(7):
+            start = datetime.combine(day, time.min, LOCAL_ZONE)
+            end = min(start + timedelta(days=1, seconds=-1), now)
+            first, last = (dt.astimezone(timezone.utc).isoformat(timespec="seconds") for dt in (start, end))
+            fields.append(f'd{index}: contributionsCollection(from:"{first}", to:"{last}") {{ hasAnyContributions }}')
+            day -= timedelta(days=1)
+        query = 'query { user(login: "' + OWNER + '") { ' + ' '.join(fields) + ' } }'
+        req = Request("https://api.github.com/graphql", json.dumps({"query": query}).encode(),
+                      headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                               "User-Agent": "profile-orbits"})
+        with urlopen(req, timeout=30) as response:
+            result = json.load(response)
+        if result.get("errors"):
+            raise ValueError(result["errors"])
+        for index in range(len(fields)):
+            yield result["data"]["user"][f"d{index}"]["hasAnyContributions"]
+
+def public_search(kind, query, limit=1):
+    """Iterate complete GitHub search pages, refusing silently truncated results."""
+    page = 1
+    while True:
+        params = urlencode({"q": query, "per_page": limit, "page": page})
+        result = json.loads(fetch(f"https://api.github.com/search/{kind}?{params}"))
+        if result.get("incomplete_results"):
+            raise ValueError("Incomplete GitHub search")
+        yield from result["items"]
+        if page * limit >= result["total_count"]:
+            return
+        if page * limit >= 1000:
+            raise ValueError("GitHub search limit exceeded")
+        page += 1
+
+def public_daily_activity(now):
+    """Timestamp-based public REST lookup for the existing tokenless refresh."""
+    day = now.astimezone(LOCAL_ZONE).date()
+    while True:
+        start = datetime.combine(day, time.min, LOCAL_ZONE)
+        end = min(start + timedelta(days=1, seconds=-1), now)
+        first, last = (dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") for dt in (start, end))
+        span = first + ".." + last
+        queries = (("commits", f"author:{OWNER} author-date:{span}"),
+                   ("issues", f"author:{OWNER} created:{span}"),
+                   ("repositories", f"user:{OWNER} fork:true created:{span}"))
+        active = any(next(public_search(kind, query), None) for kind, query in queries)
+        if not active:
+            # A PR can be updated again after the review, so only use a lower
+            # update bound. Its submitted review timestamp decides the local day.
+            prs = public_search("issues", f"is:pr reviewed-by:{OWNER} updated:>={first}", 100)
+            for pr in prs:
+                page = 1
+                while True:
+                    url = pr["pull_request"]["url"] + f"/reviews?per_page=100&page={page}"
+                    reviews = json.loads(fetch(url))
+                    active = any((r.get("user") or {}).get("login", "").lower() == OWNER
+                                 and first <= (r.get("submitted_at") or "") <= last for r in reviews)
+                    if active or len(reviews) < 100:
+                        break
+                    page += 1
+                if active:
+                    break
+        yield active
+        day -= timedelta(days=1)
+
+def current_streak(activity):
+    flags = iter(activity)
+    count = int(next(flags))  # Today can still receive its first contribution.
+    for contributed in flags:
+        if not contributed:
+            break
+        count += 1
+    return count
+
+def latest_project():
     query = f"author%3A{OWNER}+user%3A{OWNER}"
     results = json.loads(fetch(f"https://api.github.com/search/commits?q={query}&sort=committer-date&order=desc&per_page=1"))
     if results.get("incomplete_results"):
         raise ValueError("Incomplete commit search")
     items = results["items"]
-    return streak, items[0] if items else None
+    return items[0] if items else None
 
 def orbit(t):
     a = 2*math.pi*(t-.12)
@@ -66,7 +137,7 @@ def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
     for _ in range(115):
         x,y=rng.randrange(10,950),rng.randrange(9,248)
         out.append(f'<circle cx="{x}" cy="{y}" r="{rng.uniform(.4,1.1):.2f}" fill="#c2d5ff" opacity="{rng.uniform(.21,.62):.2f}"/>')
-    out.append('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#eaf1ff"><text x="28" y="36" font-size="16">Streak comet</text><text x="432" y="36" font-size="16">Project orbits</text></g><path d="M400 25v205" stroke="#35415f"/>')
+    out.append('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#eaf1ff"><text x="28" y="36" font-size="16">Commit Streak</text><text x="432" y="36" font-size="16">Project Orbits</text></g><path d="M400 25v205" stroke="#35415f"/>')
     hx, hy = 298, 95
     if n:
         # A fixed flight path keeps length independent of the daily streak.
@@ -98,7 +169,10 @@ def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
     return ''.join(out)+'</svg>\n'
 
 if __name__=="__main__":
-    streak,item=live()
+    now = datetime.now(timezone.utc)
+    activity = daily_activity if os.environ.get("GITHUB_TOKEN") else public_daily_activity
+    streak = current_streak(activity(now))
+    item = latest_project()
     project = item["repository"]["name"] if item else None
     url = item["html_url"] if item else ""
     tooltip = f'{project} · {item["sha"][:7]} · {item["commit"]["message"].splitlines()[0]}' if item else "No public commits"
@@ -110,7 +184,7 @@ if __name__=="__main__":
         before, block = readme.read_text(encoding="utf-8").split(start)
         _, after = block.split(end)
         version = sha256(svg.encode()).hexdigest()[:12]
-        image = f'<img src="https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/assets/project-orbits.svg?v={version}" width="100%" alt="Streak comet and latest project satellite" title="{escape(tooltip)}">'
+        image = f'<img src="https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/assets/project-orbits.svg?v={version}" width="100%" alt="Commit Streak and latest project satellite" title="{escape(tooltip)}">'
         link = f'<a href="{escape(url)}" title="{escape(tooltip)}">{image}</a>' if item else image
         readme.write_text(f"{before}{start}\n{link}\n{end}{after}",encoding="utf-8")
     print(streak,project)
