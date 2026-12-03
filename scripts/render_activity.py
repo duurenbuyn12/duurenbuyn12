@@ -110,9 +110,28 @@ def recent_projects():
     return projects[:4]
 
 
+def render_comet(streak, output):
+    from shutil import copyfile
+    from subprocess import run
+
+    stages = (3, 7, 14, 30, 60)
+    day = max(stages[0], min(streak, stages[-1]))
+    artwork = output.parent / "comet-stages"
+    lower = max(stage for stage in stages if stage <= day)
+    upper = min(stage for stage in stages if stage >= day)
+    first = artwork / f"{lower}.webp"
+    if lower == upper:
+        copyfile(first, output)
+        return
+    weight = 100 * (day - lower) / (upper - lower)
+    run(["convert", str(first), str(artwork / f"{upper}.webp"), "-define",
+         f"compose:args={weight}", "-compose", "blend", "-composite",
+         "-quality", "94", str(output)], check=True)
+
+
 def gallery(streak, projects):
 
-    lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp" width="100%" alt="Streak Comet"></p>',
+    lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp?v=color-{min(60, max(3, streak))}" width="100%" alt="Streak Comet"></p>',
              f'<p align="center"><strong>{streak}-day streak</strong></p>']
     if projects:
         cells = []
@@ -140,6 +159,7 @@ if __name__=="__main__":
             streak = current_streak(activity(now))  # May extend beyond the displayed year.
     else:
         streak = current_streak(activity(now))
+    render_comet(streak, Path(sys.argv[1]))
     readme = Path(sys.argv[2])
     start, end = "<!-- project-orbits:start -->", "<!-- project-orbits:end -->"
     before, block = readme.read_text(encoding="utf-8").split(start)

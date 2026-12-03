@@ -55,7 +55,7 @@
 ![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=bright-repo-markers)
 
 <!-- project-orbits:start -->
-<p align="center"><img src="./assets/planet-gallery/comet.webp" width="100%" alt="Streak Comet"></p>
+<p align="center"><img src="./assets/planet-gallery/comet.webp?v=color-3" width="100%" alt="Streak Comet"></p>
 <p align="center"><strong>3-day streak</strong></p>
 <table><tr>
 <td align="center" width="25%"><a href="https://github.com/duurenbuyn12/muushigFront"><img src="./assets/planet-gallery/planet-0.webp" alt="muushigFront"><br><code>muushigFront</code></a></td>

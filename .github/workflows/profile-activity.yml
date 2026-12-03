@@ -27,12 +27,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/render_constellation.py assets/contribution-constellation.svg README.md
-          python3 scripts/render_activity.py assets/project-orbits.svg README.md assets/contribution-constellation.svg
+          python3 scripts/render_activity.py assets/planet-gallery/comet.webp README.md assets/contribution-constellation.svg
       - name: Publish changed activity files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- README.md assets/contribution-constellation.svg assets/constellation-stars/ assets/project-orbits.svg
+          git add -- README.md assets/contribution-constellation.svg assets/constellation-stars/ assets/planet-gallery/comet.webp
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
