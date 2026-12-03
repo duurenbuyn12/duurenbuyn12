@@ -18,6 +18,8 @@ PROJECTS = ["CafeWeb", "Muushig", "DeerShop-interface-java"]
 
 def fetch(url):
     request = Request(url, headers={"User-Agent": "profile-orbits", "Accept-Language": "en"})
+    if os.environ.get("GITHUB_TOKEN") and url.startswith("https://api.github.com/"):
+        request.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
     with urlopen(request, timeout=30) as response:
         return response.read().decode()
 
@@ -113,6 +115,35 @@ def orbit(t):
     a = 2*math.pi*(t-.12)
     return 41*math.cos(a), 17*math.sin(a)
 
+def comet(n):
+    if not n:
+        return '<circle cx="43" cy="162" r="3" fill="#72819b"/>'
+    stops = [(3, (255, 192, 67)), (14, (240, 132, 152)), (60, (170, 105, 255))]
+    color = stops[-1][1]
+    for (low, start), (high, end) in zip(stops, stops[1:]):
+        if n <= high:
+            t = max(0, (n-low)/(high-low))
+            color = tuple(round(a + (b-a)*t) for a,b in zip(start,end))
+            break
+    tint = "#%02x%02x%02x" % color
+    length = 44 + 315 * (n-1)/(n+9)
+    width = 4 + 47 * length/326
+    layers = ['<g transform="translate(43 162) rotate(-20)">',
+              '<defs><linearGradient id="fade"><stop stop-color="white"/>'
+              '<stop offset=".35" stop-color="white" stop-opacity=".85"/>'
+              '<stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>'
+              '<mask id="tail-fade" maskUnits="userSpaceOnUse" x="-2" y="-60" width="365" height="120">'
+              f'<rect x="0" y="-60" width="{length:.2f}" height="120" fill="url(#fade)"/></mask></defs>',
+              '<g mask="url(#tail-fade)">']
+    # Nested translucent silhouettes form a smooth bloom around a narrow white core.
+    for pigment, scale, opacity in [(tint, 1.12, .09), ("#ffffff", .40, .10)]:
+        for i in range(32, 0, -1):
+            spread = scale * i/32
+            h, w = 4*spread, width*spread
+            layers.append(f'<path d="M0 0 Q7 {-h:.2f} 15 {-h:.2f} L{length:.2f} {-w:.2f} '
+                          f'V{w:.2f} L15 {h:.2f} Q7 {h:.2f} 0 0Z" fill="{pigment}" opacity="{opacity}"/>')
+    return "".join(layers) + "</g></g>"
+
 def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
     projects = PROJECTS.copy()
     if active and active not in projects:
@@ -123,9 +154,6 @@ def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
 <title id="t">{n}-day contribution streak. Latest active project: {escape(active or "none")}.</title>
 <defs>
 <linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#0a1129"/><stop offset=".55" stop-color="#101930"/><stop offset="1" stop-color="#111225"/></linearGradient>
-<linearGradient id="trail"><stop stop-color="#6954dd" stop-opacity="0"/><stop offset=".48" stop-color="#9b99ff" stop-opacity=".65"/><stop offset="1" stop-color="#b9f5ff"/></linearGradient>
-<radialGradient id="coma"><stop stop-color="#ffffff"/><stop offset=".17" stop-color="#b5ffff"/><stop offset=".4" stop-color="#72c7ff" stop-opacity=".7"/><stop offset="1" stop-color="#84aaff" stop-opacity="0"/></radialGradient>
-<filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
 ''']
     palettes=[("#ffe7aa","#dc9867","#704959","#29233b"),("#d8ddff","#9294ed","#67459d","#291e48"),("#bbf7df","#64bda8","#386c79","#1d2e46")]
     for i,(light,mid,dark,edge) in enumerate(palettes):
@@ -138,20 +166,7 @@ def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
         x,y=rng.randrange(10,950),rng.randrange(9,248)
         out.append(f'<circle cx="{x}" cy="{y}" r="{rng.uniform(.4,1.1):.2f}" fill="#c2d5ff" opacity="{rng.uniform(.21,.62):.2f}"/>')
     out.append('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#eaf1ff"><text x="28" y="36" font-size="16">Commit Streak</text><text x="432" y="36" font-size="16">Project Orbits</text></g><path d="M400 25v205" stroke="#35415f"/>')
-    hx, hy = 298, 95
-    if n:
-        # A fixed flight path keeps length independent of the daily streak.
-        intensity = 1 - math.exp(-(n - 1) / 10)
-        width = 6 + 30 * intensity
-        halo = 16 + 37 * intensity
-        for k in range(-8, 9):
-            offset = k / 8 * width
-            path = f'M84 {164+offset:.2f} Q170 {161+offset*.85:.2f} 242 {119+offset*.35:.2f} Q281 {99+offset*.16:.2f} {hx} {hy}'
-            out.append(f'<path d="{path}" fill="none" stroke="url(#trail)" stroke-width="{1+2.5*intensity:.2f}" opacity="{.36+.46*intensity:.2f}"/>')
-        out.append(f'<circle cx="{hx}" cy="{hy}" r="{halo:.2f}" fill="url(#coma)" opacity="{.56+.44*intensity:.2f}"/>')
-        out.append(f'<circle cx="{hx}" cy="{hy}" r="{2.8+4.4*intensity:.2f}" fill="#f3ffff"/>')
-    else:
-        out.append(f'<circle cx="{hx}" cy="{hy}" r="3" fill="#72819b"/>')
+    out.append(comet(n))
     out.append(f'<text x="28" y="211" font-family="DejaVu Sans,Arial" font-size="32" font-weight="bold" fill="#f0f4ff">{n}-day streak</text>')
     for i,name in enumerate(projects):
         x=497+i*171;y=119;rad=[21,25,20][i]

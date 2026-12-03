@@ -34,6 +34,13 @@ class Calendar(HTMLParser):
 def star_level(n):
     return sum(n >= start for start in (1, 5, 10, 15, 20))
 
+def count_glow(x, y, count, color):
+    if not count:
+        return ""
+    strength = count / (count + 15)
+    return (f'<circle cx="{x}" cy="{y}" r="{3 + 4.6*strength:.3f}" fill="{color}" '
+            f'opacity="{.06 + .44*strength:.4f}"/>')
+
 def render(days):
     first, last = min(days), max(days)
     first -= dt.timedelta(days=(first.weekday() + 1) % 7)
@@ -75,10 +82,10 @@ def render(days):
                 path = f'M{xx} {yy} L{x} {y}'
             pieces.append(f'<path d="{path}"/>')
     pieces.append('</g>')
-    def star(x, y, level, pulse=False):
+    def star(x, y, level, pulse=False, count=0):
         rad = radii[level]
         c = colors[level]
-        result = []
+        result = [count_glow(x, y, count, c)]
         if level >= 2:
             result.append(f'<circle cx="{x}" cy="{y}" r="{rad+2.4}" fill="{c}" opacity=".12"/>')
         if level >= 3:
@@ -95,7 +102,7 @@ def render(days):
         return ''.join(result)
     for day, count in sorted(days.items()):
         x, y = position(day)
-        pieces.append(f'<g><title>{day}: {count} contributions</title>{star(x,y,star_level(count),count >= 20)}</g>')
+        pieces.append(f'<g><title>{day}: {count} contributions</title>{star(x,y,star_level(count),count >= 20,count)}</g>')
     for index, label in enumerate(("0", "1–4", "5–9", "10–14", "15–19", "20+")):
         x = width-414 + index*65
         pieces.append(star(x,209,index)+f'<text x="{x+11}" y="213" font-family="system-ui,sans-serif" font-size="11" fill="#b0bed2">{label}</text>')
@@ -123,6 +130,7 @@ def update_readme(days, readme, svg_path):
             pct=6+cell_width*((day-first).days//7+.5)
             axis.append(f'<text x="{min(98,pct)*10:.1f}" y="13" text-anchor="middle">{day:%b}</text>')
     save_icon("months",'<g fill="#8396ae" font-family="system-ui,sans-serif" font-size="12">'+''.join(axis)+'</g>',"0 0 1000 18")
+    icon_bodies = {}
     for level in range(6):
         c=["#344155","#edf2fa","#ffdc67","#ff686f","#619fff","#c574ff"][level]
         radius=[1.2,2.2,2.9,3.45,4.05,4.6][level]
@@ -136,6 +144,7 @@ def update_readme(days, readme, svg_path):
             parts.append(f'<circle cx="8" cy="8" r="{radius}" fill="{c}"/>')
             if level>=3: parts.append('<circle cx="8" cy="8" r="1.6" fill="white"/>')
             if level==5: parts.append('<style>@keyframes glow{to{opacity:.35}}@media(prefers-reduced-motion:no-preference){.halo{animation:glow 2s ease-in-out infinite alternate}}</style><circle class="halo" cx="8" cy="8" r="7.35" fill="none" stroke="#c574ff" stroke-width=".8"/>')
+            icon_bodies[level, mask] = (c, parts)
             save_icon(f"{level}-{mask}",''.join(parts))
     rows=[f'**{sum(days.values())} contributions** · {min(days):%b %Y} – {last:%b %Y}', '', f'<img src="./{base}/months.svg" width="100%" alt="Months">', '', '<p>']
     for row,label in enumerate(("Sun","Mon","Tue","Wed","Thu","Fri","Sat")):
@@ -150,7 +159,13 @@ def update_readme(days, readme, svg_path):
             n=days[day]
             mask=(int(bool(days.get(day-one)))+2*int(bool(days.get(day+one)))) if n else 0
             tip=f"{day} · {n} contribution"+("" if n==1 else "s")
-            cells.append(f'<img src="./{base}/{star_level(n)}-{mask}.svg" width="{cell_width:.3f}%" title="{tip}" alt="{tip}">')
+            level = star_level(n)
+            icon = f"{level}-{mask}"
+            if n:
+                color, parts = icon_bodies[level, mask]
+                icon = f"count-{n}-{mask}"
+                save_icon(icon, parts[0] + count_glow(8, 8, n, color) + "".join(parts[1:]))
+            cells.append(f'<img src="./{base}/{icon}.svg" width="{cell_width:.3f}%" title="{tip}" alt="{tip}">')
         rows.append(''.join(cells)+('<br>' if row<6 else ''))
     rows.extend(['</p>', '', ' · '.join(f'<img src="./{base}/{i}-0.svg" width="16" alt=""> {label}' for i,label in enumerate(("0","1–4","5–9","10–14","15–19","20+")))])
     start,end="<!-- constellation:start -->","<!-- constellation:end -->"
@@ -158,16 +173,60 @@ def update_readme(days, readme, svg_path):
     _,after=tail.split(end)
     readme.write_text(before+start+'\n'+'\n'.join(rows)+'\n'+end+after,encoding="utf-8")
 
-if __name__ == "__main__":
-    url = "https://github.com/users/duurenbuyn12/contributions"
-    request = Request(url, headers={"User-Agent": "contribution-constellation", "Accept-Language": "en"})
-    with urlopen(request, timeout=30) as response:
-        calendar = Calendar()
-        calendar.feed(response.read().decode())
-    days = {date: calendar.counts[key] for key, date in calendar.dates.items()}
-    if not 365 <= len(days) <= 372 or (max(days)-min(days)).days + 1 != len(days):
-        raise ValueError("Incomplete calendar from GitHub")
-    Path(sys.argv[1]).write_text(render(days),encoding="utf-8")
+def local_days(now):
+    from render_activity import OWNER, LOCAL_ZONE, public_search, fetch
+    import json
+    today = now.astimezone(LOCAL_ZONE).date()
+    # Preserve GitHub's recorded history before the local-time calendar began.
+    first = max(today - dt.timedelta(days=364), dt.date(2026, 12, 3))
+    days = {first + dt.timedelta(days=i): 0 for i in range((today-first).days + 1)}
+    start = dt.datetime.combine(first, dt.time.min, LOCAL_ZONE)
+    def utc(value):
+        return value.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    def record(timestamp):
+        instant = dt.datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        day = instant.astimezone(LOCAL_ZONE).date()
+        if day in days and instant <= now:
+            days[day] += 1
 
+    # Short windows avoid GitHub's 1,000-result limit for active years.
+    lo = start
+    seen = set()
+    while lo <= now:
+        hi = min(lo + dt.timedelta(days=90, seconds=-1), now)
+        span = utc(lo) + ".." + utc(hi)
+        for c in public_search("commits", f"author:{OWNER} author-date:{span}", 100):
+            if c["sha"] not in seen:
+                record(c["commit"]["author"]["date"])
+                seen.add(c["sha"])
+        lo = hi + dt.timedelta(seconds=1)
+    span = utc(start) + ".." + utc(now)
+    for item in public_search("issues", f"author:{OWNER} created:{span}", 100):
+        record(item["created_at"])
+    for repo in public_search("repositories", f"user:{OWNER} fork:true created:{span}", 100):
+        record(repo["created_at"])
+    for pr in public_search("issues", f"is:pr reviewed-by:{OWNER} updated:>={utc(start)}", 100):
+        page = 1
+        while True:
+            reviews = json.loads(fetch(pr["pull_request"]["url"] + f"/reviews?per_page=100&page={page}"))
+            for review in reviews:
+                if (review.get("user") or {}).get("login", "").lower() == OWNER and review.get("submitted_at"):
+                    record(review["submitted_at"])
+            if len(reviews) < 100:
+                break
+            page += 1
+    if first > today - dt.timedelta(days=364):
+        calendar = Calendar()
+        calendar.feed(fetch(f"https://github.com/users/{OWNER}/contributions"))
+        history = {date: calendar.counts[key] for key, date in calendar.dates.items()}
+        if len(history) < 365 or (max(history)-min(history)).days + 1 != len(history):
+            raise ValueError("Incomplete historical calendar")
+        days.update({date: count for date, count in history.items()
+                     if today - dt.timedelta(days=364) <= date < first})
+    return days
+
+if __name__ == "__main__":
+    days = local_days(dt.datetime.now(dt.timezone.utc))
+    Path(sys.argv[1]).write_text(render(days),encoding="utf-8")
     if len(sys.argv) > 2:
         update_readme(days, Path(sys.argv[2]), Path(sys.argv[1]))
