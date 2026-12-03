@@ -186,7 +186,19 @@ def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
 if __name__=="__main__":
     now = datetime.now(timezone.utc)
     activity = daily_activity if os.environ.get("GITHUB_TOKEN") else public_daily_activity
-    streak = current_streak(activity(now))
+    if len(sys.argv) > 3:
+        # Use the same completed snapshot as the stars, even across local midnight.
+        from xml.etree import ElementTree
+        calendar = ElementTree.parse(sys.argv[3])
+        titles = calendar.findall(".//{http://www.w3.org/2000/svg}g/{http://www.w3.org/2000/svg}title")
+        counts = [int(node.text.split(": ")[1].split()[0]) for node in titles]
+        if len(counts) != 365:
+            raise ValueError("Incomplete local-day calendar")
+        streak = current_streak(bool(n) for n in reversed(counts))
+        if all(counts[:-1]):
+            streak = current_streak(activity(now))  # May extend beyond the displayed year.
+    else:
+        streak = current_streak(activity(now))
     item = latest_project()
     project = item["repository"]["name"] if item else None
     url = item["html_url"] if item else ""

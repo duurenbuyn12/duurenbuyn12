@@ -1,0 +1,41 @@
+name: Refresh profile activity
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Render calendar and comet
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/render_constellation.py assets/contribution-constellation.svg README.md
+          python3 scripts/render_activity.py assets/project-orbits.svg README.md assets/contribution-constellation.svg
+      - name: Publish changed activity files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- README.md assets/contribution-constellation.svg assets/constellation-stars/ assets/project-orbits.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh profile activity'
+          gh auth setup-git
+          git push origin HEAD:main
