@@ -8,6 +8,12 @@
   <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-astronaut.svg?v=crew-details-2" alt="Duuren Buyn (@duurenbuyn12). FIELD: MUST-SICT-AI. OS: Windows 11. LANGUAGES: Python · Java · C. FRONT-END: HTML · CSS · JavaScript. FRAMEWORK: PyTorch. TOOLS: VS Code · Eclipse · GitHub.">
 </picture>
 
+<p align="center">
+  Facebook · Duuren Buyn<br>
+  Instagram · <a href="https://www.instagram.com/duurenbuyn_1/">@duurenbuyn_1</a><br>
+  Gmail · <a href="mailto:duurenbuyn1@gmail.com">duurenbuyn1@gmail.com</a>
+</p>
+
 <!-- daily-quote:start -->
 <!-- 2026-12-03 -->
 <p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="If there is no struggle there is no progress."></p>
