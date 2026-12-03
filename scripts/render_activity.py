@@ -111,7 +111,6 @@ def recent_projects():
 
 
 def render_comet(streak, output):
-    from shutil import copyfile
     from subprocess import run
 
     stages = (3, 7, 14, 30, 60)
@@ -120,26 +119,26 @@ def render_comet(streak, output):
     lower = max(stage for stage in stages if stage <= day)
     upper = min(stage for stage in stages if stage >= day)
     first = artwork / f"{lower}.webp"
-    if lower == upper:
-        copyfile(first, output)
-        return
-    weight = 100 * (day - lower) / (upper - lower)
-    run(["convert", str(first), str(artwork / f"{upper}.webp"), "-define",
-         f"compose:args={weight}", "-compose", "blend", "-composite",
-         "-quality", "94", str(output)], check=True)
+    command = ["convert", str(first)]
+    if lower != upper:
+        weight = 100 * (day - lower) / (upper - lower)
+        command.extend([str(artwork / f"{upper}.webp"), "-define",
+                        f"compose:args={weight}", "-compose", "blend", "-composite"])
+    command.extend(["-gravity", "SouthWest", "-font", "DejaVu-Sans-Mono",
+                    "-pointsize", "22", "-fill", "#edf2fa", "-annotate", "+24+10",
+                    f"Streak Comet  ·  {streak}-day streak", "-quality", "94", str(output)])
+    run(command, check=True)
 
 
 def gallery(streak, projects):
 
-    lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp?v=color-{min(60, max(3, streak))}" width="100%" alt="Streak Comet"></p>',
-             f'<p align="center"><strong>{streak}-day streak</strong></p>']
+    lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp?v=caption-{streak}" width="100%" alt="Streak Comet · {streak}-day streak"></p>']
     if projects:
         links = []
         for index, name in enumerate(projects):
             url = f"https://github.com/{OWNER}/{name}"
             links.append(f'<a href="{url}"><img src="./assets/planet-gallery/planet-{index}.webp?v=strip" width="25%" alt="{name}"></a>')
         lines.append('<p align="center">' + ''.join(links) + '</p>')
-    lines.append(f'<p align="center"><a href="https://github.com/{OWNER}?tab=repositories">All repositories →</a></p>')
     return "\n".join(lines)
 
 
