@@ -4,15 +4,16 @@
 </picture>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-mobile.svg?v=crew-details-2">
-  <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-astronaut.svg?v=crew-details-2" alt="Duuren Buyn (@duurenbuyn12). FIELD: MUST-SICT-AI. OS: Windows 11. LANGUAGES: Python · Java · C. FRONT-END: HTML · CSS · JavaScript. FRAMEWORK: PyTorch. TOOLS: VS Code · Eclipse · GitHub.">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-mobile.svg?v=terminal-id">
+  <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/intro-astronaut.svg?v=terminal-id" alt="Astronaut ID · Duuren Buyn. Field: MUST-SICT-AI. OS: Windows 11. Languages: Python · Java · C. Front-end: HTML · CSS · JavaScript. Framework: PyTorch. Tools: VS Code · Eclipse · GitHub. Gmail: duurenbuyn1@gmail.com. GitHub: @duurenbuyn12. Instagram: @duurenbuyn_1. Facebook: Duuren Buyn.">
 </picture>
 
-<p align="center">
-  Facebook · Duuren Buyn<br>
-  Instagram · <a href="https://www.instagram.com/duurenbuyn_1/">@duurenbuyn_1</a><br>
-  Gmail · <a href="mailto:duurenbuyn1@gmail.com">duurenbuyn1@gmail.com</a>
-</p>
+<details>
+<summary>Contact links</summary>
+
+[Instagram](https://www.instagram.com/duurenbuyn_1/) · [Gmail](mailto:duurenbuyn1@gmail.com)
+
+</details>
 
 <!-- daily-quote:start -->
 <!-- 2026-12-03 -->
