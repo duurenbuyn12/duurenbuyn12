@@ -55,5 +55,5 @@
 ![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=bright-repo-markers)
 
 <!-- project-orbits:start -->
-<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/3c105c1fe5b7a295141c550b1ce522ba802f9376" title="duurenbuyn12 · 3c105c1 · Grow the comet tail with each streak day and scale each local-day star with contributions"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=e030caf88a38" width="100%" alt="Commit Streak and latest project satellite" title="duurenbuyn12 · 3c105c1 · Grow the comet tail with each streak day and scale each local-day star with contributions"></a>
+<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/3c105c1fe5b7a295141c550b1ce522ba802f9376" title="duurenbuyn12 · 3c105c1 · Grow the comet tail with each streak day and scale each local-day star with contributions"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=9e3de51eed01" width="100%" alt="Streak Comet and latest project satellite" title="duurenbuyn12 · 3c105c1 · Grow the comet tail with each streak day and scale each local-day star with contributions"></a>
 <!-- project-orbits:end -->

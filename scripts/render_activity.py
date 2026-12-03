@@ -165,7 +165,7 @@ def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
     for _ in range(115):
         x,y=rng.randrange(10,950),rng.randrange(9,248)
         out.append(f'<circle cx="{x}" cy="{y}" r="{rng.uniform(.4,1.1):.2f}" fill="#c2d5ff" opacity="{rng.uniform(.21,.62):.2f}"/>')
-    out.append('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#eaf1ff"><text x="28" y="36" font-size="16">Commit Streak</text><text x="432" y="36" font-size="16">Project Orbits</text></g><path d="M400 25v205" stroke="#35415f"/>')
+    out.append('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#eaf1ff"><text x="28" y="36" font-size="16">Streak Comet</text><text x="432" y="36" font-size="16">Project Orbits</text></g><path d="M400 25v205" stroke="#35415f"/>')
     out.append(comet(n))
     out.append(f'<text x="28" y="211" font-family="DejaVu Sans,Arial" font-size="32" font-weight="bold" fill="#f0f4ff">{n}-day streak</text>')
     for i,name in enumerate(projects):
@@ -211,7 +211,7 @@ if __name__=="__main__":
         before, block = readme.read_text(encoding="utf-8").split(start)
         _, after = block.split(end)
         version = sha256(svg.encode()).hexdigest()[:12]
-        image = f'<img src="https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/assets/project-orbits.svg?v={version}" width="100%" alt="Commit Streak and latest project satellite" title="{escape(tooltip)}">'
+        image = f'<img src="https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/assets/project-orbits.svg?v={version}" width="100%" alt="Streak Comet and latest project satellite" title="{escape(tooltip)}">'
         link = f'<a href="{escape(url)}" title="{escape(tooltip)}">{image}</a>' if item else image
         readme.write_text(f"{before}{start}\n{link}\n{end}{after}",encoding="utf-8")
     print(streak,project)
