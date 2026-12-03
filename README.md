@@ -55,5 +55,13 @@
 ![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=bright-repo-markers)
 
 <!-- project-orbits:start -->
-<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/36ee0b2c6b9bef91b4c67dbc3bc784faac5fbf7b" title="duurenbuyn12 · 36ee0b2 · Draw the soft comet tail in native SVG to fix the broken image"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=fe4dc5b583e9" width="100%" alt="Streak Comet and latest project satellite" title="duurenbuyn12 · 36ee0b2 · Draw the soft comet tail in native SVG to fix the broken image"></a>
+<p align="center"><img src="./assets/planet-gallery/comet.webp" width="86%" alt="Streak Comet"></p>
+<p align="center"><strong>3-day streak</strong></p>
+<table><tr>
+<td align="center" width="25%"><a href="https://github.com/duurenbuyn12/muushigFront"><img src="./assets/planet-gallery/planet-0.webp" alt="muushigFront"><br><code>muushigFront</code></a></td>
+<td align="center" width="25%"><a href="https://github.com/duurenbuyn12/muushig-back-end"><img src="./assets/planet-gallery/planet-1.webp" alt="muushig-back-end"><br><code>muushig-back-end</code></a></td>
+<td align="center" width="25%"><a href="https://github.com/duurenbuyn12/Muushig"><img src="./assets/planet-gallery/planet-2.webp" alt="Muushig"><br><code>Muushig</code></a></td>
+<td align="center" width="25%"><a href="https://github.com/duurenbuyn12/Dadlaga-Project"><img src="./assets/planet-gallery/planet-3.webp" alt="Dadlaga-Project"><br><code>Dadlaga-Project</code></a></td>
+</tr></table>
+<p align="center"><a href="https://github.com/duurenbuyn12?tab=repositories">All repositories →</a></p>
 <!-- project-orbits:end -->

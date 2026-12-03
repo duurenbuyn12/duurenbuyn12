@@ -1,20 +1,15 @@
-"""Render a comet from the public contribution streak and a project-tracking satellite."""
-from hashlib import sha256
+"""Refresh the streak comet and four recent public project links."""
 import json
-import math
 import os
-import random
 import sys
 from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
-from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 
 OWNER = "duurenbuyn12"
-PROJECTS = ["CafeWeb", "Muushig", "DeerShop-interface-java"]
 
 def fetch(url):
     request = Request(url, headers={"User-Agent": "profile-orbits", "Accept-Language": "en"})
@@ -103,92 +98,31 @@ def current_streak(activity):
         count += 1
     return count
 
-def latest_project():
-    query = f"author%3A{OWNER}+user%3A{OWNER}"
-    results = json.loads(fetch(f"https://api.github.com/search/commits?q={query}&sort=committer-date&order=desc&per_page=1"))
-    if results.get("incomplete_results"):
-        raise ValueError("Incomplete commit search")
-    items = results["items"]
-    return items[0] if items else None
-
-def orbit(t):
-    a = 2*math.pi*(t-.12)
-    return 41*math.cos(a), 17*math.sin(a)
-
-def comet(n):
-    if not n:
-        return '<circle cx="43" cy="162" r="3" fill="#72819b"/>'
-    stops = [(3, (255, 192, 67)), (14, (240, 132, 152)), (60, (170, 105, 255))]
-    color = stops[-1][1]
-    for (low, start), (high, end) in zip(stops, stops[1:]):
-        if n <= high:
-            t = max(0, (n-low)/(high-low))
-            color = tuple(round(a + (b-a)*t) for a,b in zip(start,end))
+def recent_projects():
+    projects = []
+    page = 1
+    while len(projects) < 4:
+        repos = json.loads(fetch(f"https://api.github.com/users/{OWNER}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page={page}"))
+        projects.extend(repo["name"] for repo in repos if repo["name"] != OWNER and repo.get("size") and not repo["private"])
+        if len(repos) < 100:
             break
-    length = 44 + 315 * (n-1)/(n+9)
-    max_radius = 4 + 47 * length/326
-    tint = "#%02x%02x%02x" % color
-    parts = [f'<g transform="translate(43 162) rotate(-24)"><defs>'
-             f'<radialGradient id="comet-dust">']
-    for offset, alpha in [(0, 1), (.24, .78), (.48, .38), (.7, .12), (.88, .023), (1, 0)]:
-        parts.append(f'<stop offset="{offset}" stop-color="{tint}" stop-opacity="{alpha}"/>')
-    parts.append('</radialGradient><linearGradient id="comet-spine">'
-                 '<stop stop-color="white"/><stop offset=".15" stop-color="#fffbea"/>'
-                 f'<stop offset=".5" stop-color="{tint}" stop-opacity=".45"/>'
-                 f'<stop offset="1" stop-color="{tint}" stop-opacity="0"/></linearGradient></defs>')
-    # Overlapping soft dust clouds widen and fade as they recede from the head.
-    for i in range(48):
-        t = (i + .5) / 48
-        x = length * t
-        rx = min(x, length * (.055 + .16*t))
-        ry = 1 + max_radius * t**.82
-        alpha = .41 * (1-t)**1.7
-        parts.append(f'<ellipse cx="{x:.3f}" cy="0" rx="{rx:.3f}" ry="{ry:.3f}" '
-                     f'fill="url(#comet-dust)" opacity="{alpha:.4f}"/>')
-    spine = .42 * length
-    parts.append(f'<path d="M0 0 Q4 -1.8 8 -1.4 L{spine:.2f} 0 L8 1.4 Q4 1.8 0 0Z" '
-                 'fill="url(#comet-spine)"/></g>')
-    return "".join(parts)
+        page += 1
+    return projects[:4]
 
 
-def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
-    projects = PROJECTS.copy()
-    if active and active not in projects:
-        projects[-1] = active
-    rng = random.Random(872)
-    keyframes = ''.join(f'{i/48*100:.4f}%{{transform:translate({orbit(i/48)[0]:.2f}px,{orbit(i/48)[1]:.2f}px)}}' for i in range(49))
-    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" role="img" aria-labelledby="t">
-<title id="t">{n}-day contribution streak. Latest active project: {escape(active or "none")}.</title>
-<defs>
-<linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#0a1129"/><stop offset=".55" stop-color="#101930"/><stop offset="1" stop-color="#111225"/></linearGradient>
-''']
-    palettes=[("#ffe7aa","#dc9867","#704959","#29233b"),("#d8ddff","#9294ed","#67459d","#291e48"),("#bbf7df","#64bda8","#386c79","#1d2e46")]
-    for i,(light,mid,dark,edge) in enumerate(palettes):
-        out.append(f'<radialGradient id="p{i}" cx=".29" cy=".21" r=".85"><stop stop-color="{light}"/><stop offset=".4" stop-color="{mid}"/><stop offset=".8" stop-color="{dark}"/><stop offset="1" stop-color="{edge}"/></radialGradient>')
-    out.append('</defs>')
-    if animated:
-        out.append('<style>@keyframes orbit{'+keyframes+'}.craft{animation:orbit 6s linear infinite}@media(prefers-reduced-motion:reduce){.craft{animation:none}}</style>')
-    out.append('<rect x=".5" y=".5" width="959" height="255" rx="18" fill="url(#bg)" stroke="#34415a"/>')
-    for _ in range(115):
-        x,y=rng.randrange(10,950),rng.randrange(9,248)
-        out.append(f'<circle cx="{x}" cy="{y}" r="{rng.uniform(.4,1.1):.2f}" fill="#c2d5ff" opacity="{rng.uniform(.21,.62):.2f}"/>')
-    out.append('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#eaf1ff"><text x="28" y="36" font-size="16">Streak Comet</text><text x="432" y="36" font-size="16">Project Orbits</text></g><path d="M400 25v205" stroke="#35415f"/>')
-    out.append(comet(n))
-    out.append(f'<text x="28" y="211" font-family="DejaVu Sans,Arial" font-size="32" font-weight="bold" fill="#f0f4ff">{n}-day streak</text>')
-    for i,name in enumerate(projects):
-        x=497+i*171;y=119;rad=[21,25,20][i]
-        out.append(f'<g transform="translate({x} {y})"><circle r="{rad}" fill="url(#p{i})"/>')
-        if i==0:
-            out.append('<ellipse rx="32" ry="6" transform="rotate(-22)" fill="none" stroke="#e6b992" stroke-width="2.8"/>')
-        if active==name:
-            px,py=orbit(phase)
-            out.append(f'<ellipse rx="41" ry="17" stroke="#a6b4e1" opacity=".58" stroke-width="1" fill="none"/><g class="craft" transform="translate({px:.2f} {py:.2f})"><a href="{escape(url)}"><title>{escape(tooltip)}</title><circle r="16" fill="transparent"/><g transform="rotate(-24)"><path d="M-10 0H10" stroke="#f4e8bd" stroke-width="2"/><path d="M-13 -4h8v8h-8zM5 -4h8v8H5z" fill="#639df4" stroke="#c4d8ff"/><rect x="-3" y="-4" width="6" height="8" rx="1" fill="#ffe49f"/><path d="M0 -4v-4" stroke="#fcf7dc"/></g></a></g>')
-        label="DeerShop" if name=="DeerShop-interface-java" else name
-        out.append(f'<text text-anchor="middle" y="77" font-family="DejaVu Sans,Arial" font-size="{14 if len(label)<16 else 11}" fill="#e5edff">{escape(label)}</text>')
-        if name==active:
-            out.append('<text text-anchor="middle" y="98" font-family="DejaVu Sans,Arial" font-size="10" fill="#a4b8e4" letter-spacing="1.5">LATEST COMMIT</text>')
-        out.append('</g>')
-    return ''.join(out)+'</svg>\n'
+def gallery(streak, projects):
+    width = 80 + round(20 * streak / (streak + 7))
+    lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp" width="{width}%" alt="Streak Comet"></p>',
+             f'<p align="center"><strong>{streak}-day streak</strong></p>']
+    if projects:
+        cells = []
+        for index, name in enumerate(projects):
+            url = f"https://github.com/{OWNER}/{name}"
+            cells.append(f'<td align="center" width="25%"><a href="{url}"><img src="./assets/planet-gallery/planet-{index}.webp" alt="{name}"><br><code>{name}</code></a></td>')
+        lines.extend(["<table><tr>", *cells, "</tr></table>"])
+    lines.append(f'<p align="center"><a href="https://github.com/{OWNER}?tab=repositories">All repositories →</a></p>')
+    return "\n".join(lines)
+
 
 if __name__=="__main__":
     now = datetime.now(timezone.utc)
@@ -206,19 +140,8 @@ if __name__=="__main__":
             streak = current_streak(activity(now))  # May extend beyond the displayed year.
     else:
         streak = current_streak(activity(now))
-    item = latest_project()
-    project = item["repository"]["name"] if item else None
-    url = item["html_url"] if item else ""
-    tooltip = f'{project} · {item["sha"][:7]} · {item["commit"]["message"].splitlines()[0]}' if item else "No public commits"
-    svg = render(streak,project,tooltip=tooltip,url=url)
-    Path(sys.argv[1]).write_text(svg,encoding="utf-8")
-    if len(sys.argv) > 2:
-        readme = Path(sys.argv[2])
-        start, end = "<!-- project-orbits:start -->", "<!-- project-orbits:end -->"
-        before, block = readme.read_text(encoding="utf-8").split(start)
-        _, after = block.split(end)
-        version = sha256(svg.encode()).hexdigest()[:12]
-        image = f'<img src="https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/assets/project-orbits.svg?v={version}" width="100%" alt="Streak Comet and latest project satellite" title="{escape(tooltip)}">'
-        link = f'<a href="{escape(url)}" title="{escape(tooltip)}">{image}</a>' if item else image
-        readme.write_text(f"{before}{start}\n{link}\n{end}{after}",encoding="utf-8")
-    print(streak,project)
+    readme = Path(sys.argv[2])
+    start, end = "<!-- project-orbits:start -->", "<!-- project-orbits:end -->"
+    before, block = readme.read_text(encoding="utf-8").split(start)
+    _, after = block.split(end)
+    readme.write_text(f"{before}{start}\n{gallery(streak, recent_projects())}\n{end}{after}", encoding="utf-8")
