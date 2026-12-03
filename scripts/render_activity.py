@@ -111,8 +111,8 @@ def recent_projects():
 
 
 def gallery(streak, projects):
-    width = 80 + round(20 * streak / (streak + 7))
-    lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp" width="{width}%" alt="Streak Comet"></p>',
+
+    lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp" width="100%" alt="Streak Comet"></p>',
              f'<p align="center"><strong>{streak}-day streak</strong></p>']
     if projects:
         cells = []
