@@ -55,5 +55,5 @@
 ![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=bright-repo-markers)
 
 <!-- project-orbits:start -->
-<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/1eb510d1cc7db886c2eb35f6ae15130ac1900e01" title="duurenbuyn12 · 1eb510d · Rename the profile heading to Streak Comet"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=3a8576fb140a" width="100%" alt="Streak Comet and latest project satellite" title="duurenbuyn12 · 1eb510d · Rename the profile heading to Streak Comet"></a>
+<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/1eb510d1cc7db886c2eb35f6ae15130ac1900e01" title="duurenbuyn12 · 1eb510d · Rename the profile heading to Streak Comet"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=d71471c7560c" width="100%" alt="Streak Comet and latest project satellite" title="duurenbuyn12 · 1eb510d · Rename the profile heading to Streak Comet"></a>
 <!-- project-orbits:end -->

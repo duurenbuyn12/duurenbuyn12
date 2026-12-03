@@ -1,8 +1,5 @@
 """Render a comet from the public contribution streak and a project-tracking satellite."""
-from base64 import b64encode
 from hashlib import sha256
-import struct
-import zlib
 import json
 import math
 import os
@@ -130,39 +127,31 @@ def comet(n):
             break
     length = 44 + 315 * (n-1)/(n+9)
     max_radius = 4 + 47 * length/326
-    # A transparent sprite preserves the stars beneath the faint outer glow.
-    # Two samples per SVG unit keep the small, pointed core sharp on retina screens.
-    scale = 2
-    height = 2 * math.ceil(3 * max_radius)
-    w, h = math.ceil(length * scale), height * scale
-    pixels = bytearray((1 + w*4)*h)
-    for x in range(w):
-        u = (x + .5)/scale
-        t = min(1, u/length)
-        radius = (4 + (max_radius-4)*t**.88) * min(1, u/15)**.51
-        fade = (1-t**1.55)**1.55
-        for y in range(max(0, int(h/2-3*radius*scale)), min(h, math.ceil(h/2+3*radius*scale))):
-            d2 = ((y+.5-h/2)/(scale*radius))**2
-            halo = .18 * math.exp(-.5*d2) * fade
-            edge = math.exp(-2*d2) * fade
-            core = (math.exp(-5.8*d2) * fade * (1-.55*t))**1.5
-            alpha = core + (1-core)*(edge + (1-edge)*halo)
-            if alpha < .5/255:
-                continue
-            white = core/alpha
-            offset = y*(1+4*w) + 1 + 4*x
-            pixels[offset:offset+4] = bytes([round(v+(255-v)*white) for v in color] + [round(255*alpha)])
-
-    def chunk(tag, data):
-        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag+data))
-
-    png = (bytes.fromhex("89504e470d0a1a0a")
-           + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
-           + chunk(b"IDAT", zlib.compress(pixels, 9)) + chunk(b"IEND", b""))
-    data = b64encode(png).decode("ascii")
-    return (f'<image transform="translate(43 162) rotate(-20)" y="{-height/2}" '
-            f'width="{w/scale}" height="{height}" xmlns:xlink="http://www.w3.org/1999/xlink" '
-            f'xlink:href="data:image/png;base64,{data}"/>')
+    tint = "#%02x%02x%02x" % color
+    parts = ['<g transform="translate(43 162) rotate(-20)"><defs>']
+    # Paint the fade directly into each vector layer so the SVG is self-contained.
+    for name, pigment in (("dust", tint), ("ice", "#ffffff")):
+        parts.append(f'<linearGradient id="{name}" gradientUnits="userSpaceOnUse" '
+                     f'x1="0" y1="0" x2="{length:.3f}" y2="0">')
+        for i in range(17):
+            t = i / 16
+            fade = (1 - t**1.55)**1.55
+            if name == "ice":
+                fade = (fade * (1 - .55*t))**1.5
+            parts.append(f'<stop offset="{t:.4f}" stop-color="{pigment}" stop-opacity="{fade:.5f}"/>')
+        parts.append('</linearGradient>')
+    for name, sigma in (("outer", 3.8), ("body", 1.7), ("core", .65)):
+        parts.append(f'<filter id="{name}" x="-20%" y="-150%" width="150%" height="400%">'
+                     f'<feGaussianBlur stdDeviation="{sigma}"/></filter>')
+    parts.append('</defs>')
+    for pigment, spread, opacity, blur in (("dust", .94, .46, "outer"),
+                                           ("dust", .58, .83, "body"),
+                                           ("ice", .25, .98, "core")):
+        h, w = 3*spread, max_radius*spread
+        parts.append(f'<path d="M0 0 Q5 {-h:.2f} 15 {-h:.2f} L{length:.2f} {-w:.2f} '
+                     f'V{w:.2f} L15 {h:.2f} Q5 {h:.2f} 0 0Z" '
+                     f'fill="url(#{pigment})" opacity="{opacity}" filter="url(#{blur})"/>')
+    return "".join(parts) + "</g>"
 
 
 def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
