@@ -4,8 +4,8 @@
 </picture>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/8ae1a7eca14a3410d9b8c6c44e9a6021bd7a204e/assets/intro-mobile.svg">
-  <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/8ae1a7eca14a3410d9b8c6c44e9a6021bd7a204e/assets/intro-astronaut.svg" alt="Astronaut ID · Duuren Buyn. Field: MUST-SICT-AI. OS: Windows 11. Languages: Python · Java · C. Front-end: HTML · CSS · JavaScript. Framework: PyTorch. Tools: VS Code · Eclipse · GitHub. Gmail: duurenbuyn1@gmail.com. GitHub: @duurenbuyn12. Instagram: @duurenbuyn_1. Facebook: Duuren Buyn.">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/884716f22eb07ec22729f6ae8c9cb46b54085cfe/assets/intro-mobile.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/884716f22eb07ec22729f6ae8c9cb46b54085cfe/assets/intro-astronaut.svg" alt="Astronaut ID · Duuren Buyn. Field: MUST-SICT-AI. OS: Windows 11. Languages: Python · Java · C. Front-end: HTML · CSS · JavaScript. Framework: PyTorch. Tools: VS Code · Eclipse · GitHub. Gmail: duurenbuyn1@gmail.com. GitHub: @duurenbuyn12. Instagram: @duurenbuyn_1. Facebook: Duuren Buyn.">
 </picture>
 
 <!-- daily-quote:start -->
