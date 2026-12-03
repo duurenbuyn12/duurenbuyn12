@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="88" viewBox="0 0 380 88" role="img" aria-labelledby="title desc">
-<title id="title">JavaScript · 32%</title><desc id="desc">Self-assessed JavaScript skill. A blue comet fills 32% of the track.</desc>
+<title id="title">JavaScript · 32%</title><desc id="desc">Self-assessed JavaScript skill. A comet fills 32% of the track.</desc>
 <defs>
-<linearGradient id="panel" x2="1" y2="0"><stop stop-color="#101927"/><stop offset="1" stop-color="#0d131e"/></linearGradient>
-<linearGradient id="fill"><stop stop-color="#4068c5"/><stop offset=".68" stop-color="#6ba5ff"/><stop offset="1" stop-color="#a5eaff"/></linearGradient>
+<linearGradient id="panel" x2="1" y2="0"><stop stop-color="#18182b"/><stop offset="1" stop-color="#090e19"/></linearGradient>
+<linearGradient id="fill"><stop stop-color="#75519e"/><stop offset=".68" stop-color="#ffde7c"/><stop offset="1" stop-color="#ffde7c"/></linearGradient>
 <linearGradient id="tail"><stop stop-color="#86bfff" stop-opacity="0"/><stop offset="1" stop-color="#d3f8ff"/></linearGradient>
-<radialGradient id="shine"><stop stop-color="#b6ecff" stop-opacity=".76"/><stop offset="1" stop-color="#74adff" stop-opacity="0"/></radialGradient>
+<radialGradient id="shine"><stop stop-color="#b6ecff" stop-opacity=".76"/><stop offset="1" stop-color="#ffde7c" stop-opacity="0"/></radialGradient>
 </defs><style>
 .bar,.comet{animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.23,.7,.22,1)}
 .bar{animation-name:fill}.comet{animation-name:travel}
@@ -12,9 +12,12 @@
 @keyframes travel{0%{transform:translateX(-92.16px);opacity:0}7%{opacity:1}55%,88%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bar,.comet{animation:none}}
 </style>
-<rect x="1" y="1" width="378" height="86" rx="14" fill="url(#panel)" stroke="#273344"/>
+<rect x="1" y="1" width="378" height="86" rx="14" fill="url(#panel)" stroke="#343449"/>
+<g fill="#d1d6ff" opacity=".46"><circle cx="123" cy="72" r="0.85"/><circle cx="180" cy="31" r="0.55"/><circle cx="237" cy="62" r="0.55"/><circle cx="294" cy="21" r="0.55"/><circle cx="351" cy="52" r="0.85"/><circle cx="46" cy="11" r="0.55"/><circle cx="103" cy="42" r="0.55"/><circle cx="160" cy="73" r="0.55"/><circle cx="217" cy="32" r="0.85"/><circle cx="274" cy="63" r="0.55"/><circle cx="331" cy="22" r="0.55"/><circle cx="26" cy="53" r="0.55"/><circle cx="83" cy="12" r="0.85"/><circle cx="140" cy="43" r="0.55"/><circle cx="197" cy="74" r="0.55"/><circle cx="254" cy="33" r="0.55"/><circle cx="311" cy="64" r="0.85"/><circle cx="368" cy="23" r="0.55"/><circle cx="63" cy="54" r="0.55"/><circle cx="120" cy="13" r="0.55"/></g>
+<circle cx="37" cy="44" r="27" fill="#ffde7c" fill-opacity=".06" stroke="#ffde7c" stroke-opacity=".2"/>
+<path d="M72 70h288" stroke="#748098" stroke-opacity=".25" stroke-dasharray="1 14.95"/>
 <g transform="translate(15 22) scale(.34)"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/></g>
-<g font-family="DejaVu Sans,Arial,sans-serif"><text x="71" y="40" fill="#edf4ff" font-size="24" font-weight="600">JavaScript</text><text x="359" y="40" fill="#b7dcff" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="21">32%</text></g>
+<g font-family="DejaVu Sans Mono,monospace"><text x="71" y="40" fill="#edf4ff" font-size="24" font-weight="600">JavaScript</text><text x="359" y="40" fill="#ffde7c" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="21">32%</text></g>
 <rect x="71" y="56" width="288" height="7" rx="3.5" fill="#263348"/>
 <g transform="translate(71 56)"><g class="bar"><rect width="92.16" height="7" rx="3.5" fill="url(#fill)"/></g></g>
 <g transform="translate(163.16 59.5)"><g class="comet"><ellipse rx="22" ry="12" fill="url(#shine)"/><path d="M-43 0Q-10 -1 -1 -2L0 2Z" fill="url(#tail)"/><path d="M0 -7Q.7 -1 6 0Q.7 .8 0 7Q-.7 .8 -6 0Q-.7 -.8 0 -7" fill="#edfdff"/></g></g>
