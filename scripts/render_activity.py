@@ -124,15 +124,17 @@ def render_comet(streak, output):
         weight = 100 * (day - lower) / (upper - lower)
         command.extend([str(artwork / f"{upper}.webp"), "-define",
                         f"compose:args={weight}", "-compose", "blend", "-composite"])
-    command.extend(["-gravity", "SouthWest", "-font", "DejaVu-Sans-Mono",
-                    "-pointsize", "22", "-fill", "#edf2fa", "-annotate", "+24+10",
-                    f"Streak Comet  ·  {streak}-day streak", "-quality", "94", str(output)])
+    command.extend(["-background", "#090c14", "-gravity", "North", "-extent", "1200x162",
+                    "-font", "DejaVu-Sans-Mono", "-pointsize", "22", "-fill", "#edf2fa",
+                    "-gravity", "SouthWest", "-annotate", "+24+12", "STREAK COMET",
+                    "-gravity", "SouthEast", "-annotate", "+24+12", f"{streak}-day streak",
+                    "-quality", "94", str(output)])
     run(command, check=True)
 
 
 def gallery(streak, projects):
 
-    lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp?v=caption-{streak}" width="100%" alt="Streak Comet · {streak}-day streak"></p>']
+    lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp?v=footer-{streak}" width="100%" alt="Streak Comet · {streak}-day streak"></p>']
     if projects:
         links = []
         for index, name in enumerate(projects):
