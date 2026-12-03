@@ -57,11 +57,6 @@
 <!-- project-orbits:start -->
 <p align="center"><img src="./assets/planet-gallery/comet.webp?v=color-3" width="100%" alt="Streak Comet"></p>
 <p align="center"><strong>3-day streak</strong></p>
-<table><tr>
-<td align="center" width="25%"><a href="https://github.com/duurenbuyn12/muushigFront"><img src="./assets/planet-gallery/planet-0.webp" alt="muushigFront"><br><code>muushigFront</code></a></td>
-<td align="center" width="25%"><a href="https://github.com/duurenbuyn12/muushig-back-end"><img src="./assets/planet-gallery/planet-1.webp" alt="muushig-back-end"><br><code>muushig-back-end</code></a></td>
-<td align="center" width="25%"><a href="https://github.com/duurenbuyn12/Muushig"><img src="./assets/planet-gallery/planet-2.webp" alt="Muushig"><br><code>Muushig</code></a></td>
-<td align="center" width="25%"><a href="https://github.com/duurenbuyn12/DeerShop-interface-java"><img src="./assets/planet-gallery/planet-3.webp" alt="DeerShop-interface-java"><br><code>DeerShop-interface-java</code></a></td>
-</tr></table>
+<p align="center"><a href="https://github.com/duurenbuyn12/muushigFront"><img src="./assets/planet-gallery/planet-0.webp?v=strip" width="25%" alt="muushigFront"></a><a href="https://github.com/duurenbuyn12/muushig-back-end"><img src="./assets/planet-gallery/planet-1.webp?v=strip" width="25%" alt="muushig-back-end"></a><a href="https://github.com/duurenbuyn12/Muushig"><img src="./assets/planet-gallery/planet-2.webp?v=strip" width="25%" alt="Muushig"></a><a href="https://github.com/duurenbuyn12/DeerShop-interface-java"><img src="./assets/planet-gallery/planet-3.webp?v=strip" width="25%" alt="DeerShop-interface-java"></a></p>
 <p align="center"><a href="https://github.com/duurenbuyn12?tab=repositories">All repositories →</a></p>
 <!-- project-orbits:end -->

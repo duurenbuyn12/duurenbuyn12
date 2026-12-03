@@ -134,11 +134,11 @@ def gallery(streak, projects):
     lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp?v=color-{min(60, max(3, streak))}" width="100%" alt="Streak Comet"></p>',
              f'<p align="center"><strong>{streak}-day streak</strong></p>']
     if projects:
-        cells = []
+        links = []
         for index, name in enumerate(projects):
             url = f"https://github.com/{OWNER}/{name}"
-            cells.append(f'<td align="center" width="25%"><a href="{url}"><img src="./assets/planet-gallery/planet-{index}.webp" alt="{name}"><br><code>{name}</code></a></td>')
-        lines.extend(["<table><tr>", *cells, "</tr></table>"])
+            links.append(f'<a href="{url}"><img src="./assets/planet-gallery/planet-{index}.webp?v=strip" width="25%" alt="{name}"></a>')
+        lines.append('<p align="center">' + ''.join(links) + '</p>')
     lines.append(f'<p align="center"><a href="https://github.com/{OWNER}?tab=repositories">All repositories →</a></p>')
     return "\n".join(lines)
 
