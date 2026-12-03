@@ -55,5 +55,5 @@
 ![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=bright-repo-markers)
 
 <!-- project-orbits:start -->
-<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/36ee0b2c6b9bef91b4c67dbc3bc784faac5fbf7b" title="duurenbuyn12 · 36ee0b2 · Draw the soft comet tail in native SVG to fix the broken image"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=cd34a1b877b4" width="100%" alt="Streak Comet and latest project satellite" title="duurenbuyn12 · 36ee0b2 · Draw the soft comet tail in native SVG to fix the broken image"></a>
+<a href="https://github.com/duurenbuyn12/duurenbuyn12/commit/36ee0b2c6b9bef91b4c67dbc3bc784faac5fbf7b" title="duurenbuyn12 · 36ee0b2 · Draw the soft comet tail in native SVG to fix the broken image"><img src="https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/project-orbits.svg?v=fe4dc5b583e9" width="100%" alt="Streak Comet and latest project satellite" title="duurenbuyn12 · 36ee0b2 · Draw the soft comet tail in native SVG to fix the broken image"></a>
 <!-- project-orbits:end -->

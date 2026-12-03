@@ -128,30 +128,27 @@ def comet(n):
     length = 44 + 315 * (n-1)/(n+9)
     max_radius = 4 + 47 * length/326
     tint = "#%02x%02x%02x" % color
-    parts = ['<g transform="translate(43 162) rotate(-20)"><defs>']
-    # Paint the fade directly into each vector layer so the SVG is self-contained.
-    for name, pigment in (("dust", tint), ("ice", "#ffffff")):
-        parts.append(f'<linearGradient id="{name}" gradientUnits="userSpaceOnUse" '
-                     f'x1="0" y1="0" x2="{length:.3f}" y2="0">')
-        for i in range(17):
-            t = i / 16
-            fade = (1 - t**1.55)**1.55
-            if name == "ice":
-                fade = (fade * (1 - .55*t))**1.5
-            parts.append(f'<stop offset="{t:.4f}" stop-color="{pigment}" stop-opacity="{fade:.5f}"/>')
-        parts.append('</linearGradient>')
-    for name, sigma in (("outer", 3.8), ("body", 1.7), ("core", .65)):
-        parts.append(f'<filter id="{name}" x="-20%" y="-150%" width="150%" height="400%">'
-                     f'<feGaussianBlur stdDeviation="{sigma}"/></filter>')
-    parts.append('</defs>')
-    for pigment, spread, opacity, blur in (("dust", .94, .46, "outer"),
-                                           ("dust", .58, .83, "body"),
-                                           ("ice", .25, .98, "core")):
-        h, w = 3*spread, max_radius*spread
-        parts.append(f'<path d="M0 0 Q5 {-h:.2f} 15 {-h:.2f} L{length:.2f} {-w:.2f} '
-                     f'V{w:.2f} L15 {h:.2f} Q5 {h:.2f} 0 0Z" '
-                     f'fill="url(#{pigment})" opacity="{opacity}" filter="url(#{blur})"/>')
-    return "".join(parts) + "</g>"
+    parts = [f'<g transform="translate(43 162) rotate(-24)"><defs>'
+             f'<radialGradient id="comet-dust">']
+    for offset, alpha in [(0, 1), (.24, .78), (.48, .38), (.7, .12), (.88, .023), (1, 0)]:
+        parts.append(f'<stop offset="{offset}" stop-color="{tint}" stop-opacity="{alpha}"/>')
+    parts.append('</radialGradient><linearGradient id="comet-spine">'
+                 '<stop stop-color="white"/><stop offset=".15" stop-color="#fffbea"/>'
+                 f'<stop offset=".5" stop-color="{tint}" stop-opacity=".45"/>'
+                 f'<stop offset="1" stop-color="{tint}" stop-opacity="0"/></linearGradient></defs>')
+    # Overlapping soft dust clouds widen and fade as they recede from the head.
+    for i in range(48):
+        t = (i + .5) / 48
+        x = length * t
+        rx = min(x, length * (.055 + .16*t))
+        ry = 1 + max_radius * t**.82
+        alpha = .41 * (1-t)**1.7
+        parts.append(f'<ellipse cx="{x:.3f}" cy="0" rx="{rx:.3f}" ry="{ry:.3f}" '
+                     f'fill="url(#comet-dust)" opacity="{alpha:.4f}"/>')
+    spine = .42 * length
+    parts.append(f'<path d="M0 0 Q4 -1.8 8 -1.4 L{spine:.2f} 0 L8 1.4 Q4 1.8 0 0Z" '
+                 'fill="url(#comet-spine)"/></g>')
+    return "".join(parts)
 
 
 def render(n, active, phase=0, animated=True, tooltip="Latest commit", url=""):
