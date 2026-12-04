@@ -9,9 +9,9 @@
 </picture>
 
 <!-- daily-quote:start -->
-<!-- 2026-12-04 -->
-<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="One half of the world cannot understand the pleasures of the other."></p>
-<p align="center">— <strong>Jane Austen</strong>, <a href="https://en.wikisource.org/wiki/Page:Austen_-_Emma,_vol._I,_1816.djvu/181"><em>Emma</em>, vol. I, p. 171</a></p>
+<!-- 2026-12-05 -->
+<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="Well done is better than well said."></p>
+<p align="center">— <strong>Benjamin Franklin</strong>, <a href="https://upload.wikimedia.org/wikipedia/commons/9/91/The_prefaces%2C_proverbs%2C_and_poems_of_Benjamin_Franklin_-_originally_printed_in_Poor_Richard%27s_almanacs_for_1733-1758_%28IA_b24879381%29.pdf#page=91"><em>Poor Richard’s Almanack</em> (1737)</a></p>
 <!-- daily-quote:end -->
 
 
