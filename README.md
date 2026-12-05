@@ -9,9 +9,9 @@
 </picture>
 
 <!-- daily-quote:start -->
-<!-- 2026-12-05 -->
-<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="Well done is better than well said."></p>
-<p align="center">— <strong>Benjamin Franklin</strong>, <a href="https://upload.wikimedia.org/wikipedia/commons/9/91/The_prefaces%2C_proverbs%2C_and_poems_of_Benjamin_Franklin_-_originally_printed_in_Poor_Richard%27s_almanacs_for_1733-1758_%28IA_b24879381%29.pdf#page=91"><em>Poor Richard’s Almanack</em> (1737)</a></p>
+<!-- 2026-12-06 -->
+<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="One can never consent to creep when one feels an impulse to soar."></p>
+<p align="center">— <strong>Helen Keller</strong>, <a href="https://www.afb.org/online-library/story-my-life/part-iii/speech"><em>The Story of My Life</em>, part III, chapter IV</a></p>
 <!-- daily-quote:end -->
 
 
