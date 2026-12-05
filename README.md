@@ -55,6 +55,6 @@
 ![Saturn with one ring per public repository and one moon per commit](https://raw.githubusercontent.com/duurenbuyn12/duurenbuyn12/main/assets/saturn.svg?v=bright-repo-markers)
 
 <!-- project-orbits:start -->
-<p align="center"><img src="./assets/planet-gallery/comet.webp?v=footer-5" width="100%" alt="Streak Comet · 5-day streak"></p>
+<p align="center"><img src="./assets/planet-gallery/comet.webp?v=glow-5" width="100%" alt="Streak Comet · 5-day streak"></p>
 <p align="center"><a href="https://github.com/duurenbuyn12/muushigFront"><img src="./assets/planet-gallery/planet-0.webp?v=strip" width="25%" alt="muushigFront"></a><a href="https://github.com/duurenbuyn12/muushig-back-end"><img src="./assets/planet-gallery/planet-1.webp?v=strip" width="25%" alt="muushig-back-end"></a><a href="https://github.com/duurenbuyn12/Muushig"><img src="./assets/planet-gallery/planet-2.webp?v=strip" width="25%" alt="Muushig"></a><a href="https://github.com/duurenbuyn12/DeerShop-interface-java"><img src="./assets/planet-gallery/planet-3.webp?v=strip" width="25%" alt="DeerShop-interface-java"></a></p>
 <!-- project-orbits:end -->
