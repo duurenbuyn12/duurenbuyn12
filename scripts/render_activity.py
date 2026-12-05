@@ -2,6 +2,8 @@
 import json
 import os
 import sys
+from html import escape
+from urllib.error import HTTPError
 from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -99,15 +101,26 @@ def current_streak(activity):
     return count
 
 def recent_projects():
-    projects = []
-    page = 1
-    while len(projects) < 4:
-        repos = json.loads(fetch(f"https://api.github.com/users/{OWNER}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page={page}"))
-        projects.extend(repo["name"] for repo in repos if repo["name"] != OWNER and repo.get("size") and not repo["private"])
-        if len(repos) < 100:
-            break
-        page += 1
-    return projects[:4]
+    url = f"https://api.github.com/users/{OWNER}/repos?type=owner&sort=created&direction=desc&per_page=4"
+    return [repo["name"] for repo in json.loads(fetch(url))]
+
+
+def latest_project_commit(projects):
+    latest = None
+    for name in projects:
+        url = f"https://api.github.com/repos/{OWNER}/{name}/commits?author={OWNER}&per_page=1"
+        try:
+            commits = json.loads(fetch(url))
+        except HTTPError as error:
+            if error.code == 409 and "Git Repository is empty" in error.read().decode():
+                continue
+            raise
+        if commits:
+            entry = commits[0]
+            timestamp = datetime.fromisoformat(entry["commit"]["committer"]["date"].replace("Z", "+00:00"))
+            if latest is None or timestamp > latest[0]:
+                latest = (timestamp, name, entry)
+    return latest
 
 
 def render_comet(streak, output):
@@ -137,9 +150,16 @@ def gallery(streak, projects):
     lines = [f'<p align="center"><img src="./assets/planet-gallery/comet.webp?v=glow-{streak}" width="100%" alt="Streak Comet · {streak}-day streak"></p>']
     if projects:
         links = []
+        latest = latest_project_commit(projects)
         for index, name in enumerate(projects):
             url = f"https://github.com/{OWNER}/{name}"
-            links.append(f'<a href="{url}"><img src="./assets/planet-gallery/planet-{index}.webp?v=strip" width="25%" alt="{name}"></a>')
+            image = f"planet-{index}.webp?v=strip"
+            title = escape(name, quote=True)
+            if latest and name == latest[1]:
+                commit = latest[2]
+                image = f"planet-{index}-satellite.svg"
+                title = escape(f"{name} · {commit['sha'][:7]} · {commit['commit']['message'].strip()}", quote=True)
+            links.append(f'<a href="{url}" title="{title}"><img src="./assets/planet-gallery/{image}" width="25%" alt="{escape(name)}" title="{title}"></a>')
         lines.append('<p align="center">' + ''.join(links) + '</p>')
     return "\n".join(lines)
 
