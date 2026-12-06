@@ -9,9 +9,9 @@
 </picture>
 
 <!-- daily-quote:start -->
-<!-- 2026-12-06 -->
-<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="One can never consent to creep when one feels an impulse to soar."></p>
-<p align="center">— <strong>Helen Keller</strong>, <a href="https://www.afb.org/online-library/story-my-life/part-iii/speech"><em>The Story of My Life</em>, part III, chapter IV</a></p>
+<!-- 2026-12-07 -->
+<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="Nothing great was ever achieved without enthusiasm."></p>
+<p align="center">— <strong>Ralph Waldo Emerson</strong>, <a href="https://www.gutenberg.org/cache/epub/2944/pg2944-images.html#:~:text=Nothing%20great%20was%20ever%20achieved%20without%20enthusiasm">“Circles,” <em>Essays, First Series</em></a></p>
 <!-- daily-quote:end -->
 
 
