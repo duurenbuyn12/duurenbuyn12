@@ -9,9 +9,9 @@
 </picture>
 
 <!-- daily-quote:start -->
-<!-- 2026-12-07 -->
-<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="Nothing great was ever achieved without enthusiasm."></p>
-<p align="center">— <strong>Ralph Waldo Emerson</strong>, <a href="https://www.gutenberg.org/cache/epub/2944/pg2944-images.html#:~:text=Nothing%20great%20was%20ever%20achieved%20without%20enthusiasm">“Circles,” <em>Essays, First Series</em></a></p>
+<!-- 2026-12-08 -->
+<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="I&#39;m not afraid of storms, for I&#39;m learning how to sail my ship."></p>
+<p align="center">— <strong>Louisa May Alcott</strong>, <a href="https://en.wikisource.org/wiki/Little_Women/Part_2/Chapter_44"><em>Little Women</em>, “My Lord and Lady”</a></p>
 <!-- daily-quote:end -->
 
 
