@@ -9,9 +9,9 @@
 </picture>
 
 <!-- daily-quote:start -->
-<!-- 2026-12-08 -->
-<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="I&#39;m not afraid of storms, for I&#39;m learning how to sail my ship."></p>
-<p align="center">— <strong>Louisa May Alcott</strong>, <a href="https://en.wikisource.org/wiki/Little_Women/Part_2/Chapter_44"><em>Little Women</em>, “My Lord and Lady”</a></p>
+<!-- 2026-12-09 -->
+<p align="center"><img src="./assets/profile-quote.svg" width="94%" alt="Rather than love, than money, than fame, give me truth."></p>
+<p align="center">— <strong>Henry David Thoreau</strong>, <a href="https://www.gutenberg.org/files/205/205-h/205-h.htm#:~:text=Rather%20than%20love"><em>Walden</em>, “Conclusion”</a></p>
 <!-- daily-quote:end -->
 
 
