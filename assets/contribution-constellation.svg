@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 231" role="img" aria-labelledby="title desc">
-<title id="title">Contribution Constellation · 134 contributions</title>
+<title id="title">Contribution Constellation · 137 contributions</title>
 <desc id="desc">One star per calendar day. Brightness and size increase at 1, 5, 10, 15 and 20 contributions. Lines join consecutive active days.</desc>
 <style>.peak{animation:glimmer 4.5s ease-in-out infinite alternate}@keyframes glimmer{from{opacity:.48}to{opacity:1}}@media(prefers-reduced-motion:reduce){.peak{animation:none}}</style>
 <rect x=".5" y=".5" width="931" height="230" rx="16" fill="#0b111c" stroke="#263245"/>
 <g font-family="system-ui,sans-serif" fill="#a2b2c9">
-<text x="28" y="31" font-size="17" font-weight="600" fill="#dde8f7">134 contributions</text>
+<text x="28" y="31" font-size="17" font-weight="600" fill="#dde8f7">137 contributions</text>
 <text x="904" y="31" text-anchor="end" font-size="12">Dec 2025 – Dec 2026</text>
 <text x="109" y="59" font-size="11">Jan</text>
 <text x="189" y="59" font-size="11">Feb</text>
@@ -383,7 +383,7 @@
 <g><title>2026-11-23: 0 contributions</title><circle cx="865" cy="98" r="1.2" fill="#344155"/></g>
 <g><title>2026-11-24: 0 contributions</title><circle cx="865" cy="114" r="1.2" fill="#344155"/></g>
 <g><title>2026-11-25: 0 contributions</title><circle cx="865" cy="130" r="1.2" fill="#344155"/></g>
-<g><title>2026-11-26: 2 contributions</title><circle cx="865" cy="146" r="3.541" fill="#edf2fa" opacity="0.1118"/><circle cx="865" cy="146" r="2.2" fill="#edf2fa"/></g>
+<g><title>2026-11-26: 3 contributions</title><circle cx="865" cy="146" r="3.767" fill="#edf2fa" opacity="0.1333"/><circle cx="865" cy="146" r="2.2" fill="#edf2fa"/></g>
 <g><title>2026-11-27: 0 contributions</title><circle cx="865" cy="162" r="1.2" fill="#344155"/></g>
 <g><title>2026-11-28: 0 contributions</title><circle cx="865" cy="178" r="1.2" fill="#344155"/></g>
 <g><title>2026-11-29: 0 contributions</title><circle cx="881" cy="82" r="1.2" fill="#344155"/></g>
@@ -396,7 +396,7 @@
 <g><title>2026-12-06: 2 contributions</title><circle cx="897" cy="82" r="3.541" fill="#edf2fa" opacity="0.1118"/><circle cx="897" cy="82" r="2.2" fill="#edf2fa"/></g>
 <g><title>2026-12-07: 2 contributions</title><circle cx="897" cy="98" r="3.541" fill="#edf2fa" opacity="0.1118"/><circle cx="897" cy="98" r="2.2" fill="#edf2fa"/></g>
 <g><title>2026-12-08: 2 contributions</title><circle cx="897" cy="114" r="3.541" fill="#edf2fa" opacity="0.1118"/><circle cx="897" cy="114" r="2.2" fill="#edf2fa"/></g>
-<g><title>2026-12-09: 3 contributions</title><circle cx="897" cy="130" r="3.767" fill="#edf2fa" opacity="0.1333"/><circle cx="897" cy="130" r="2.2" fill="#edf2fa"/></g>
+<g><title>2026-12-09: 5 contributions</title><circle cx="897" cy="130" r="4.150" fill="#ffdc67" opacity="0.1700"/><circle cx="897" cy="130" r="5.3" fill="#ffdc67" opacity=".12"/><circle cx="897" cy="130" r="2.9" fill="#ffdc67"/></g>
 <circle cx="518" cy="209" r="1.2" fill="#344155"/><text x="529" y="213" font-family="system-ui,sans-serif" font-size="11" fill="#b0bed2">0</text>
 <circle cx="583" cy="209" r="2.2" fill="#edf2fa"/><text x="594" y="213" font-family="system-ui,sans-serif" font-size="11" fill="#b0bed2">1–4</text>
 <circle cx="648" cy="209" r="5.3" fill="#ffdc67" opacity=".12"/><circle cx="648" cy="209" r="2.9" fill="#ffdc67"/><text x="659" y="213" font-family="system-ui,sans-serif" font-size="11" fill="#b0bed2">5–9</text>
