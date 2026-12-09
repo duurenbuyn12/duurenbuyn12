@@ -134,6 +134,7 @@ def latest_project_commit(projects):
 
 
 def render_comet(streak, output):
+    from shutil import which
     from subprocess import run
 
     stages = (3, 7, 14, 30, 60)
@@ -142,7 +143,7 @@ def render_comet(streak, output):
     lower = max(stage for stage in stages if stage <= day)
     upper = min(stage for stage in stages if stage >= day)
     first = artwork / f"{lower}.webp"
-    command = ["convert", str(first)]
+    command = [which("magick") or "convert", str(first)]
     if lower != upper:
         weight = 100 * (day - lower) / (upper - lower)
         command.extend([str(artwork / f"{upper}.webp"), "-define",
