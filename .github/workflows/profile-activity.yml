@@ -22,17 +22,29 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Select today's quotation
+        run: |
+          python3 scripts/render_quote.py
+          git add -- README.md assets/profile-quote.svg
       - name: Render calendar and comet
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/render_constellation.py assets/contribution-constellation.svg README.md
           python3 scripts/render_activity.py assets/planet-gallery/comet.webp README.md assets/contribution-constellation.svg
-      - name: Publish changed activity files
+          git add -- README.md assets/contribution-constellation.svg assets/constellation-stars/ assets/planet-gallery/comet.webp
+      - name: Render Saturn
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/render_saturn.py assets/saturn.svg
+          git add -- assets/saturn.svg
+      - name: Publish completed updates
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- README.md assets/contribution-constellation.svg assets/constellation-stars/ assets/planet-gallery/comet.webp
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

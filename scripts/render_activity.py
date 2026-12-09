@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+from time import sleep
 from html import escape
 from urllib.error import HTTPError
 from datetime import datetime, time, timedelta, timezone
@@ -47,18 +48,27 @@ def daily_activity(now):
 
 def public_search(kind, query, limit=1):
     """Iterate complete GitHub search pages, refusing silently truncated results."""
-    page = 1
-    while True:
-        params = urlencode({"q": query, "per_page": limit, "page": page})
-        result = json.loads(fetch(f"https://api.github.com/search/{kind}?{params}"))
-        if result.get("incomplete_results"):
-            raise ValueError("Incomplete GitHub search")
-        yield from result["items"]
-        if page * limit >= result["total_count"]:
-            return
-        if page * limit >= 1000:
-            raise ValueError("GitHub search limit exceeded")
-        page += 1
+    # Restart pagination with smaller pages if GitHub times out. Never count
+    # a partial page, or yield duplicates from a discarded attempt.
+    for attempt in range(4):
+        size = max(1, limit // (2 ** attempt))
+        items = []
+        page = 1
+        while True:
+            params = urlencode({"q": query, "per_page": size, "page": page})
+            result = json.loads(fetch(f"https://api.github.com/search/{kind}?{params}"))
+            if result.get("incomplete_results"):
+                break
+            items.extend(result["items"])
+            if page * size >= result["total_count"]:
+                yield from items
+                return
+            if page * size >= 1000:
+                raise ValueError("GitHub search limit exceeded")
+            page += 1
+        if attempt < 3:
+            sleep(2 ** (attempt + 1))
+    raise ValueError(f"Incomplete GitHub {kind} search after four attempts")
 
 def public_daily_activity(now):
     """Timestamp-based public REST lookup for the existing tokenless refresh."""

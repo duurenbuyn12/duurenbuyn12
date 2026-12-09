@@ -195,7 +195,7 @@ def local_days(now):
     while lo <= now:
         hi = min(lo + dt.timedelta(days=90, seconds=-1), now)
         span = utc(lo) + ".." + utc(hi)
-        for c in public_search("commits", f"author:{OWNER} author-date:{span}", 100):
+        for c in public_search("commits", f"is:public author:{OWNER} author-date:{span}", 100):
             if c["sha"] not in seen:
                 record(c["commit"]["author"]["date"])
                 seen.add(c["sha"])

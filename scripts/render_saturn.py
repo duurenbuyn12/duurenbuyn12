@@ -1,7 +1,7 @@
 """Draw one Saturn ring per owned public repository and one moon per indexed commit."""
 from math import cos, pi, sin
 from pathlib import Path
-from urllib.request import Request, urlopen
+from render_activity import fetch as github_fetch
 from html import escape
 import json
 import random
@@ -10,10 +10,7 @@ import sys
 OWNER = "duurenbuyn12"
 
 def fetch(url):
-    request = Request("https://api.github.com/" + url, headers={
-        "Accept": "application/vnd.github+json", "User-Agent": "saturn-profile"})
-    with urlopen(request, timeout=30) as response:
-        return json.load(response)
+    return json.loads(github_fetch("https://api.github.com/" + url))
 
 def counts():
     repos = []
